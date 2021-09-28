@@ -1,6 +1,7 @@
 # Golang fundamentals
 
-# Special thanks Juan Pablo Pizarro to the original author of this section, that was forked from https://github.com/juanpablopizarro/golang-bootcamp
+### Special thanks 
+Juan Pablo Pizarro to the original author of this section, that was forked from https://github.com/juanpablopizarro/golang-bootcamp
 
 ### Packages
 In Go, programs are structured using packages. The main function of a package should be in `package main`. If you create a project that does not have a package main then it means you are creating a library. Go's convetion says that the name of the package should match the last element of the import path. An import path is basically the path to the project from within your Go workspace.
