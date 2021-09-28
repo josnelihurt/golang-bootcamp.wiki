@@ -1,12 +1,27 @@
 # Welcome to the golang-bootcamp wiki!
 
-# Project 1: My first Go program
+## Part 1: Introduction to Go
 
-# Project 2: db in memory, cli application
+#### Project 1: My first Go program
+[project description]
 
-# Project 3: TBD
+## Part 2: Language basics
 
-# Final Project
+### Project 2: db in memory, cli application
+[project description]
 
+## Part 3: Let's GO to TDD
+
+### Project 3: TBD
+[project description]
+
+## Part 4: Concurrency in GO
+
+## Part 5: Frameworks
+
+[project description]
+
+### Final Project
+[project description]
 
 
