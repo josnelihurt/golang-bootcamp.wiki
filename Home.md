@@ -2,7 +2,6 @@
 
 ## Part 1: Introduction to Go
 
-@@include[my-file.md](https://github.com/juanpablopizarro/golang-bootcamp/blob/master/fundamentals.md)
 
 #### Project 1: My first Go program
 [project description]
