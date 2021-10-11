@@ -2,6 +2,23 @@
 
 Welcome to this BootCamp, here you will find a learning path to follow and become a golang developer, you can achieve this by completing some challenges. The BootCamp is divided into different parts. At the end of each part, you will resolve a challenge to put all the concepts into practice.
 
+## Benefits of Go
+Here you can find a list of advantages of Go:
+* Simple and powerful language, easy to ramp up
+* Compiled language, multiplatform binaries without any VM
+* Insane compilation speed, compile in seconds 
+* Strong typed, no surprises on runtime
+* Concurrency on mind, lightweight goroutines
+* Memory safety, automatic garbage collection
+* Extensive built-in libraries
+
+## Drawbacks of Go
+* Does not support generics planned to be included on go2
+* function overloading, we don't have it here
+* Enforces strict rules
+* Not conventionally object-oriented
+
+
 ### Requisites:
 Self-motivation is a great point to start. Stay hungry to learn cool things with the language. you will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
 
