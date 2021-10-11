@@ -13,11 +13,12 @@ This part is intended to help you set up your environment to start writing golan
 
 
 ## Part 2: Language basics
-[continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-2:-Language-basics)
+
+In this part, you can find resources related to the foundations of the language: types, packages, visibility, statements, function methods, and inheritance. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-2:-Language-basics)
 
 
 ## Part 3: Let's GO to TDD
-[continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-3:-Lets-GO-to-TDD)
+Test-driven development (TDD) is a software development process that aims to develop applications with high test coverage, using the requirements as its fundamental stone. The main benefit of following TDD is that it makes the developer focus on requirements before writing code. In contrast to the usual practice where, where unit tests are only written after code. Given the fast compilation time that golang provides is a fast developing experience using TDD in golang [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-3:-Lets-GO-to-TDD)
 
 
 ## Part 4: Concurrency in GO
