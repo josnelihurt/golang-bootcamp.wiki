@@ -5,7 +5,7 @@ Welcome to this BootCamp, here you will find a learning path to follow and becom
 ## Benefits of Go
 Here you can find a list of advantages of Go:
 * Simple and powerful language, easy to ramp up
-* Compiled language, multiplatform binaries without any VM
+* Compiled language, multiplatform binaries without any VM [podcast](https://changelog.com/gotime/107)
 * Insane compilation speed, compile in seconds 
 * Strong typed, no surprises on runtime
 * Concurrency on mind, lightweight goroutines
