@@ -7,7 +7,7 @@ Self-motivation is a great point to start. Stay hungry to learn cool things with
 
 ## Part 1: Introduction to Go
 
-This part is intended to help you set up your environment to start writing golang code and turn it into binary applications. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-I,-setup-the-environment)
+This part is intended to help you set up your environment to start writing golang code and turn it into binary applications. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-1:-Introduction-to-Go)
 
 #### Project 1: My first Go program
 [project description]
