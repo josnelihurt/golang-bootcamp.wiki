@@ -22,7 +22,9 @@ Test-driven development (TDD) is a software development process that aims to dev
 
 
 ## Part 4: Concurrency in GO
+Despite other languages like C/C++ or Java, Golang was designed with concurrency in mind from the beginning. Not because any of those old fashion languages does not provide a way to achieve concurrency. It is because multi-cores CPU or even multi-threaded CPU weren't even a thing before early 2000, so this paradigm was not even relevant by the time Java or C++ were created. Enough of history and let's 
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-4:-Concurrency-in-GO)
+
 
 ## Part 5: Popular frameworks
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-5:-Popular-frameworks)
