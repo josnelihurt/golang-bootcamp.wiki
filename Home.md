@@ -5,7 +5,7 @@ Welcome to this BootCamp, here you will find a learning path to follow and becom
 Requisites:
 Self-motivation is a great point to start. Stay hungry to learn cool things with the language. you will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
 
-so lets <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/2560px-Go_Logo_Blue.svg.png" width="200">
+so lets <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/2560px-Go_Logo_Blue.svg.png" width="60">
 
 ## Part 1: Introduction to Go
 
