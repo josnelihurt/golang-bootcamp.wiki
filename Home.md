@@ -18,6 +18,8 @@ Here you can find a list of advantages of Go:
 * Enforces strict rules
 * Not conventionally object-oriented
 
+Want to see more? [video](https://www.youtube.com/watch?v=s_gRXOsrDAA)
+
 
 ### Requisites:
 Self-motivation is a great point to start. Stay hungry to learn cool things with the language. you will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
