@@ -36,7 +36,7 @@ This is the last part of the BootCamp where you can find the description of a pr
 
 
 # Authors
-- Joddy Zavala
-- Sebastian A
-- Juan Pablo Pizarro
-- Josnelihurt R
+- [Joddy Zavala](https://github.com/JJoddyZZ)
+- [Sebastian Aya](https://github.com/Mat24)
+- [Juan Pablo Pizarro](https://github.com/juanpablopizarro)
+- [Josnelihurt Rodriguez](https://github.com/josnelihurt)
