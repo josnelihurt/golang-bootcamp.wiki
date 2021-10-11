@@ -1,4 +1,4 @@
-Metodología: Rojo Verde Rojo Verde (Joddy)
+[Metodología: Rojo Verde Rojo Verde (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-001)
 
 Introducción a test en Go (Josh)
  -archivos de pruebas, _test.go 
