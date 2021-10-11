@@ -2,7 +2,7 @@
 
 Welcome to this BootCamp, here you will find a learning path to follow and become a golang developer, you can achieve this by completing some challenges. The BootCamp is divided into different parts. At the end of each part, you will resolve a challenge to put all the concepts into practice.
 
-Requisites:
+### Requisites:
 Self-motivation is a great point to start. Stay hungry to learn cool things with the language. you will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
 
 so lets <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/2560px-Go_Logo_Blue.svg.png" width="60">
@@ -22,14 +22,21 @@ Test-driven development (TDD) is a software development process that aims to dev
 
 
 ## Part 4: Concurrency in GO
-Unlike other languages like C/C++ or Java, Golang was designed with concurrency in mind from the beginning. Not because any of those old fashion languages do not provide a way to achieve concurrency. It is because multi-cores CPU or even multi-threaded CPU weren't even a thing before early 2000, so this paradigm was not even relevant by the time Java or C++ were created. Enough of history and let's 
+Unlike other languages like C/C++ or Java, Golang was designed with concurrency in mind from the beginning. Not because any of those old fashion languages do not provide a way to achieve concurrency. It is because multi-cores CPU or even multi-threaded CPU wasn't even a thing before early 2000, so this paradigm was not even relevant by the time Java or C++ were created. Enough of history and let's 
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-4:-Concurrency-in-GO)
 
 
 ## Part 5: Popular frameworks
+This section presents a list of frequently used frameworks for APIs implementation in golang development. The list could be longer depending on the kind of technology that the developer wants to focus on. This section is highly influenced by the authors' experiences.
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-5:-Popular-frameworks)
 
-### Final Project
+## Final Project
+This is the last part of the BootCamp where you can find the description of a project that will join all the pieces from the previous challenges. So you can build your own application using go, and exploring kind of communication between applications.
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Final-Project)
 
 
+# Authors
+- Joddy Zavala
+- Sebastian A
+- Juan Pablo Pizarro
+- Josnelihurt R
