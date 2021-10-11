@@ -27,6 +27,6 @@ This part is intended to help you set up your environment to start writing golan
 [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-5:-Popular-frameworks)
 
 ### Final Project
-[project description]
+[continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Final-Project)
 
 
