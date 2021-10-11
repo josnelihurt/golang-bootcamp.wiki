@@ -13,7 +13,7 @@ Here you can find a list of advantages of Go:
 * Extensive built-in libraries
 
 ## Drawbacks of Go
-* Does not support generics planned to be included on go2
+* Does not support generics planned to be included on go2 [podcast](https://changelog.com/gotime/98)
 * function overloading, we don't have it here
 * Enforces strict rules
 * Not conventionally object-oriented
