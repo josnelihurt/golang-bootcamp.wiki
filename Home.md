@@ -18,7 +18,7 @@ Here you can find a list of advantages of Go:
 * Enforces strict rules
 * Not conventionally object-oriented
 
-Want to see more? [video](https://www.youtube.com/watch?v=s_gRXOsrDAA)
+Want to see more? please consider this [video](https://www.youtube.com/watch?v=s_gRXOsrDAA)
 
 
 ### Requisites:
