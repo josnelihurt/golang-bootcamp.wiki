@@ -1,7 +1,7 @@
-Instación go
+Instación go  (Sebas)
 IDE
 Configuración
-Plugins 
+- Plugins 
 Hello World GO !!!
 Comandos para compilar, build, link donde está explicado documentación 
 
