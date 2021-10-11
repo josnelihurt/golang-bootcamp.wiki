@@ -1,5 +1,9 @@
 # Golang fundamentals
 
+### Project 2: db in memory, cli application
+[project description]
+
+
 ### Special thanks 
 Juan Pablo Pizarro to the original author of this section, that was forked from https://github.com/juanpablopizarro/golang-bootcamp
 
