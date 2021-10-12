@@ -33,20 +33,27 @@ As it is been shown on the code, `testing.T` provides the functionality to repor
 
 # Aditional resources
 [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
+
 [video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
+
 [podcast](https://changelog.com/gotime/184)
+
 [podcast](https://changelog.com/gotime/174)
+
 [blog-post:testing in golang](https://medium.com/@thejasbabu/testing-in-golang-c378b351002d)
+
 [blog-post:writing unit tests](https://blog.alexellis.io/golang-writing-unit-tests/)
+
 [blog-post:tips and tricks for unit tests](https://medium.com/@matryer/5-simple-tips-and-tricks-for-writing-unit-tests-in-golang-619653f90742)
+
 [blog-post:advanced testing in go](https://segment.com/blog/5-advanced-testing-techniques-in-go/)
 
 The testing functions included in your program can be executed directly from the command line using the `go test` command followed by the test name 
 
 Introducción a test en Go (Josh)
- -archivos de pruebas, _test.go 
- -librerias 
- -como hacer una prueba en Go, como escribir la función de prueba
+ -archivos de pruebas, _test.go _ done
+ -librerias : on it
+ -como hacer una prueba en Go, como escribir la función de prueba: on it
  -**testing tables** y suites
  -interfaces y mockeabilidad
  -paquetes de testing
