@@ -1,3 +1,39 @@
+# Installation
+
+On that first part, we will get a Golang environment up and running, ready to start coding amazing stuffs :sunglasses:
+
+To achieve that, we will face two ways to get and install Go in our Linux system (Yep, we use Linux 'cause it is amazing to work on that). 
+
+- The first approximation consists of just download the zipped Go binary, and then, extract that on the `.../bin` folder 
+- The second way relies upon the installation using a script that allows us to have multiple installed versions of Go and switching between them without any pain in the middle 
+
+### Approximation 1:
+- download the zipped Go files from Golang's website:
+```
+wget https://golang.org/dl/go1.17.2.linux-amd64.tar.gz
+```
+
+- Then, Extract the archive you downloaded into `/usr/local`, creating a Go tree in `/usr/local/go`
+```
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.17.2.linux-amd64.tar.gz
+```
+
+- Add the Go's binary to the `PATH`
+```
+export PATH=$PATH:/usr/local/go/bin
+```
+
+- Reload the PATH just typing `bash` or `zsh` depends on the shell that you are using
+
+- Finally, ensure that Go is up and running
+```
+go version
+```
+
+
+
+
+-----------
 Instación go  (Sebas)
 IDE
 Configuración
