@@ -37,21 +37,17 @@ As it is been shown on the code, `testing.T` provides the functionality to repor
 
 
 # Aditional resources
-[video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
+* [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
+* [video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
+* [podcast](https://changelog.com/gotime/184)
+* [podcast](https://changelog.com/gotime/174)
+* [blog-post:testing in golang](https://medium.com/@thejasbabu/testing-in-golang-c378b351002d)
+* [blog-post:writing unit tests](https://blog.alexellis.io/golang-writing-unit-tests/)
+* [blog-post:tips and tricks for unit tests](https://medium.com/@matryer/5-simple-tips-and-tricks-for-writing-unit-tests-in-golang-619653f90742)
+* [blog-post:advanced testing in go](https://segment.com/blog/5-advanced-testing-techniques-in-go/)
 
-[video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
 
-[podcast](https://changelog.com/gotime/184)
 
-[podcast](https://changelog.com/gotime/174)
-
-[blog-post:testing in golang](https://medium.com/@thejasbabu/testing-in-golang-c378b351002d)
-
-[blog-post:writing unit tests](https://blog.alexellis.io/golang-writing-unit-tests/)
-
-[blog-post:tips and tricks for unit tests](https://medium.com/@matryer/5-simple-tips-and-tricks-for-writing-unit-tests-in-golang-619653f90742)
-
-[blog-post:advanced testing in go](https://segment.com/blog/5-advanced-testing-techniques-in-go/)
 
 The testing functions included in your program can be executed directly from the command line using the `go test` command followed by the test name 
 
