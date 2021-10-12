@@ -6,6 +6,7 @@ func TestMyFunction(t *testing.T) {
   //Your tests here
 }
 `
+
 Let's talk about the naming of the test function, shall we?. The go way of naming function is to use `PascalCase`, in the exported functions, and all the test functions should be marked as exported. In addition to that is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. Now take a look at the arguments, as you may have noticed there are no return variables from a testing function. This means that we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to T struct from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So let's expand our example to have a test that fails based on our function result.
 
 `
