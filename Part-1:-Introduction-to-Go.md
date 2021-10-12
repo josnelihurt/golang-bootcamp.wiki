@@ -29,9 +29,31 @@ export PATH=$PATH:/usr/local/go/bin
 ```
 go version
 ```
+that should be print something like:
+```
+go version go1.15.15 linux/amd64
+```
+
+_NOTE: that installation tutorial was extracted from the official Golang page_
+[https://golang.org/doc/install](https://golang.org/doc/install)
 
 
 
+### Approximation 2:
+in that case we will use `gvm` or `go version manager`, plase follow the next installation guide: [https://github.com/moovweb/gvm](https://github.com/moovweb/gvm)
+
+# Environment setup
+
+Continuing with the bootstrapping for our working environment, let's install `vcode` and then, install some helpful extensions for development with Go
+
+## Installing vscode
+download the deb package for vscode from: [https://code.visualstudio.com/docs/?dv=linux64_deb](https://code.visualstudio.com/docs/?dv=linux64_deb)
+
+then, install it
+```
+sudo dpkg -i code_1.61.0-1633631387_amd64.deb
+```
+_NOTE: the name of the deb package can be different that the example is showing_
 
 -----------
 Instación go  (Sebas)
