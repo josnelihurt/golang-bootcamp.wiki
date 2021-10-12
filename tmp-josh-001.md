@@ -1,5 +1,8 @@
 ## How to create a test in Go
-Now you know the importance of TDD, let's see how to implement a test into golang. First of all, let's mention that golang was designed with testing in mind, for this reason, there is a package built into the language. This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). How does Go identify a test function within our code? Well, it is pretty simple as everything in go. Every test function must start with the prefix `Test` and it must be written on a file with the suffix `_test.go` in its name. Let's see an example
+Now you know the importance of TDD, let's see how to implement a test into golang. First of all, let's mention that golang was designed with testing in mind, for this reason, there is a package built into the language. 
+This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
+
+How does Go identify a test function within our code? Well, it is pretty simple as everything in go. Every test function must start with the prefix `Test` and it must be written on a file with the suffix `_test.go` in its name. Let's see an example
 
 ```go
 func TestMyFunction(t *testing.T) {
@@ -7,7 +10,9 @@ func TestMyFunction(t *testing.T) {
 }
 ```
 
-Let's talk about the naming of the test function, shall we?. The go way of naming function is to use `PascalCase`, in the exported functions, and all the test functions should be marked as exported. In addition to that is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. Now take a look at the arguments, as you may have noticed there are no return variables from a testing function. This means that we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to T struct from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So let's expand our example to have a test that fails based on our function result.
+Let's talk about the naming of the test function, shall we?. The go way of naming function is to use `PascalCase`, in the exported functions, and all the test functions should be marked as exported. In addition to that is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. 
+
+Now take a look at the arguments, as you may have noticed there are no return variables from a testing function. This means that we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to T struct from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So let's expand our example to have a test that fails based on our function result.
 
 ```go
 var(
