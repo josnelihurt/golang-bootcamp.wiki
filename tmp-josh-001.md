@@ -23,6 +23,7 @@ func TestMyFunction(t *testing.T) {
     t.Errorf("MyFunction returns true", result)
   }
   t.Log("Success")
+}
 ```
 
 As it is been shown on the code, `testing.T` provides the functionality to report the state of the tests and also some logging capabilities. This way could be enough for some developers, but over time you will see that writing code in this fashion tend to be tedious and it doesn't look particularly compact. So what is the solution? Let's introduce another package into our scene, this is [testify](https://github.com/stretchr/testify) as the author may say `testifying that your code will behave as you intend`
