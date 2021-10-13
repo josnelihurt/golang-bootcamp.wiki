@@ -55,6 +55,13 @@ sudo dpkg -i code_1.61.0-1633631387_amd64.deb
 ```
 _NOTE: the name of the deb package can be different that the example is showing_
 
+once you have already vscode installed, execute it just type in your terminal `vscode . ` that command will launch visual studio code GUI.
+
+## Installing plugins
+
+Once having vscode up and running, please go to the extensions tab and install the next list of recommendable plugins:
+ - Go [source](https://marketplace.visualstudio.com/items?itemName=golang.Go)
+ - Code Spell checker [source](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
 -----------
 Instación go  (Sebas)
 IDE
