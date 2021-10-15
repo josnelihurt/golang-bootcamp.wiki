@@ -7,4 +7,4 @@ https://changelog.com/gotime/174
 
 [Go specific](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-josh-001)
 
-Ejercicio: (Joddy)
+[Ejercicio: (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-002)
