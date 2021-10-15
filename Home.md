@@ -1,6 +1,6 @@
 # Welcome to the golang-bootcamp wiki!
 
-Welcome to this BootCamp, here you will find a learning path to follow and become a golang developer. You can achieve this by completing some challenges, from near to zero experience to developing a microservices base POC using golang with gRPC transport. The BootCamp is divided into different parts, at the end of each part, you will be given a challenge where you will put all the concepts into practice. Beware that depending on the specific topic you will be provided with additional resources like links, so consider taking care of them to explain your experience.
+Welcome to this BootCamp, here you will find a learning path to follow and become a golang developer. You can achieve this by completing some challenges, from near to zero experience to developing a microservices base POC using golang with gRPC transport. The BootCamp is divided into different parts, at the end of each part, you will be given a challenge where you will put all the concepts into practice. Beware that depending on the specific topic you will be provided with additional resources like links, so consider taking care of them to expand your experience.
 
 ## Benefits of Go
 Here you can find a list of advantages of Go:
