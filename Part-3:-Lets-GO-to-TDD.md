@@ -18,7 +18,7 @@ In a more graphical representation, this phases are often referred as light cycl
 
 1. Create a test that fails: _RED_
 2. Fix the failure: _GREEN_
-3. Refactor and repeat: any other color, often _BLUE_
+3. Refactor and repeat: any other color, often _BLUE/AMBAR_
 
 ![TDD cycle](https://cdn.codecentric.de/20210310101546/tdd_cycle.png)
 
