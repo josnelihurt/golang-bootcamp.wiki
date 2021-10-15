@@ -1,89 +1,5 @@
-https://changelog.com/gotime/184
-
-https://changelog.com/gotime/174
-
-[Go specific](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-josh-001)
-
-## Test Driven Development
-
-TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writting clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
-
-The described cycle can be reduced to 3 phases:
-
-1. **Create unit test case:** to verify the functionality of one specific feature, for this the test must compile so it can be executed. In most cases, the test is meant to fail.
-2. **Correct the code:** make the minimal changes required to correct the failure so that it can run successfully when re-executed.
-3. **Refactor the code:** after the test runs successfully, check for redundancy or any possible code optimizations to enhance overall performance. Ensure that refactoring does not affect the external behavior of the program.
-
-In a more graphical representation, this phases are often referred as light cycles:
-
-1. Create a test that fails: _RED_
-2. Fix the failure: _GREEN_
-3. Refactor and repeat: any other color, often _BLUE/AMBAR_
-
-![TDD cycle](https://cdn.codecentric.de/20210310101546/tdd_cycle.png)
-
-### Example
-
-1. Writing a test that fails on a function that returns the string `Hello, world!`
-
-```go
-func TestMyFuncHello(t *testing.T) {
-  result := MyFuncHello()
-  assert.Equal(t, "Hello, World!", result)
-}
-```
-
-This is the minimum code required to compile creating the requested function:
-```go
-func MyFuncHello() string {
-  result := ""
-  return result
-}
-```
-
-This will fail because expected string is different from empty string currently retrieved. This is a _RED_ light.
-
-2. Change the code to pass the test
-
-The function updated: 
-```go
-func MyFuncHello() string {
-  result := "Hello, World!"
-  return result
-}
-```
-
-Now the test will pass. This is a _GREEN_ light.
-
-3. Refactor to optimize or for readability
-
-Little refactor: 
-```go
-func MyFuncHello() string {
-  return "Hello, World!"
-}
-```
-
-Repeat if required to fulfill the required requierements.
-
-### Benefits
-
-- Forces creation of optimized code.
-- Helps developers better analyze and understand requirements and request clarity when they are not adequately defined.
-- Addition and testing of new functionalities become much easier in the latter stages of development.
-- Test coverage is much higher compared to the conventional development models. 
-- Enhances the productivity of the developer and leads to the development of a codebase that is flexible and easy to maintain.
-
-### Aditional resources
-
-* [Wikipedia:TDD](https://en.wikipedia.org/wiki/Test-driven_development)
-* [Video:TDD What? Why? And How?](https://www.youtube.com/watch?v=llaUBH5oayw&list=PLwLLcwQlnXByqD3a13UPeT4SMhc3rdZ8q)
-* [blog-post:TDD Tutorial](http://agiledata.org/essays/tdd.html)
-* [blog-post:Introduction to TDD](https://www.guru99.com/test-driven-development.html)
-* [blog-post:Golang Testing with TDD](https://williaminfante.medium.com/golang-testing-with-tdd-e548d8be776)
-
 ## How to create a test in Go
-Now you know the importance of TDD and a brief introduction to the methodology, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
+Before jumping into TDD, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
 This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
 
 ### My first test function
@@ -253,6 +169,86 @@ func (suite *MyTestSuite) TestExample() {
 In this case, the struct that represents the state of the test is called `MyTestSuite`. To be able to run the test we will need to implement a function that follows the requirement of a test function, remember that? Yes, it needs to start with the prefix `Test` that's the reason for `TestMyTestSuite` which is the entry point to our test. Here we allocate the space in memory to run `MyTestSuite`, this is performed by `suite.Run` part of `testify`. Then `testify` will call every one of the test methods in the `MyTestSuite` struct including the setup test where we can prepare the test scene. It is important to have a pointer receiver and not a copy receiver so every method can operate over the state of the test, which means make it fail. Finally, in the method, `TestExample` is where the scene can be placed. 
 
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
+
+## Test Driven Development
+
+*ADD Intro here*(Joddy)
+
+TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writting clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
+
+The described cycle can be reduced to three phases:
+
+1. **Create unit test case** to verify the functionality of one specific feature, for this, the test must compile so it can be executed. In most cases, the test is meant to fail.
+2. **Correct the code**, make the minimal changes required to correct the failure, so it can run successfully when re-executed.
+3. **Refactor the code** after the test runs successfully, check for redundancy or any possible code optimizations to enhance overall performance. Ensure that refactoring does not affect the external behavior of the program.
+
+In a more graphical representation, this phases are often referred as light cycles:
+
+1. Create a test that fails: _RED_
+2. Fix the failure: _GREEN_
+3. Refactor and repeat: any other color, often _BLUE/AMBAR_
+
+![TDD cycle](https://cdn.codecentric.de/20210310101546/tdd_cycle.png)
+
+### Example
+
+1. Writing a test that fails on a function that returns the string `Hello, world!`
+
+```go
+func TestMyFuncHello(t *testing.T) {
+  result := MyFuncHello()
+  assert.Equal(t, "Hello, World!", result)
+}
+```
+
+This is the minimum code required to compile creating the requested function:
+```go
+func MyFuncHello() string {
+  result := ""
+  return result
+}
+```
+
+This will fail because expected string is different from empty string currently retrieved. This is a _RED_ light.
+
+2. Change the code to pass the test
+
+The function updated: 
+```go
+func MyFuncHello() string {
+  result := "Hello, World!"
+  return result
+}
+```
+
+Now the test will pass. This is a _GREEN_ light.
+
+3. Refactor to optimize or for readability
+
+Little refactor: 
+```go
+func MyFuncHello() string {
+  return "Hello, World!"
+}
+```
+
+Repeat if required to fulfill the required requierements.
+
+### Benefits
+
+- Forces creation of optimized code.
+- Helps developers better analyze and understand requirements and request clarity when they are not adequately defined.
+- Addition and testing of new functionalities become much easier in the latter stages of development.
+- Test coverage is much higher compared to the conventional development models. 
+- Enhances the productivity of the developer and leads to the development of a codebase that is flexible and easy to maintain.
+
+### Aditional resources
+
+* [Wikipedia:TDD](https://en.wikipedia.org/wiki/Test-driven_development)
+* [Video:TDD What? Why? And How?](https://www.youtube.com/watch?v=llaUBH5oayw&list=PLwLLcwQlnXByqD3a13UPeT4SMhc3rdZ8q)
+* [blog-post:TDD Tutorial](http://agiledata.org/essays/tdd.html)
+* [blog-post:Introduction to TDD](https://www.guru99.com/test-driven-development.html)
+* [blog-post:Golang Testing with TDD](https://williaminfante.medium.com/golang-testing-with-tdd-e548d8be776)
 
 ## Exercise
 
