@@ -1,5 +1,5 @@
 ## How to create a test in Go
-Now you know the importance of TDD and a brief introduction to the methodology, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. 
+Now you know the importance of TDD and a brief introduction to the methodology, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
 This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
 
 ### My first test function
@@ -7,7 +7,7 @@ How does Go identify a test function within our code? Well, it is pretty simple 
 
 ```go
 func TestMyFunction(t *testing.T) {
-  //Your tests here
+  //Your test goes here
 }
 ```
 
@@ -134,9 +134,42 @@ Then the `t.Run` method is been invoked to run the scene in a child of the origi
 
 
 #### Test suites
-This approach is more conventional LLLLLLLLLLLLLLLLLLLLLLL
+This approach is more conventional, it is also called `fixtures` in other languages. The idea behind this approach is to have an object to represents the state of the current test. And to this object or `struct` in the case of golang, we attach new cases by adding new methods for that specific suite. The basic structure of that test suite approach looks like this:
 
- 
+
+```go
+package hello_testing
+
+import (
+    "testing"
+    "github.com/stretchr/testify/assert"
+    "github.com/stretchr/testify/suite"
+)
+
+type MyTestSuite struct {
+    suite.Suite
+    someVariable int
+}
+
+func TestMyTestSuite(t *testing.T) {
+    suite.Run(t, new(MyTestSuite))
+}
+
+func (suite *MyTestSuite) SetupTest() {
+    suite.someVariable = 1
+}
+
+func (suite *MyTestSuite) TestExample() {
+    assert.Equal(suite.T(), 1, suite.someVariable)
+    suite.Equal(5, suite.someVariable)
+}
+
+```
+
+In this case, the struct that represents the state of the test is called `MyTestSuite`. To be able to run the test we will need to implement a function that follows the requirement of a test function, remember that? Yes, it needs to start with the prefix `Test` that's the reason for `TestMyTestSuite` which is the entry point to our test. Here we allocate the space in memory to run `MyTestSuite`, this is performed by `suite.Run` part of `testify`. Then `testify` will call every one of the test methods in the `MyTestSuite` struct including the setup test where we can prepare the test scene. It is important to have a pointer receiver and not a copy receiver so every method can operate over the state of the test, which means make it fail. Finally, in the method, `TestExample` is where the scene can be placed. 
+
+In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
+
 # Aditional resources
 * [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
 * [video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
