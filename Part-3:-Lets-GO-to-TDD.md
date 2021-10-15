@@ -2,11 +2,88 @@ https://changelog.com/gotime/184
 
 https://changelog.com/gotime/174
 
-https://en.wikipedia.org/wiki/Test-driven_development
-
 [Metodología: Rojo Verde Rojo Verde (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-001)
 
 [Go specific](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-josh-001)
+
+## Test Driven Development
+
+TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writting clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
+
+The described cycle can be reduced to 3 phases:
+
+1. **Create unit test case:** to verify the functionality of one specific feature, for this the test must compile so it can be executed. In most cases, the test is meant to fail.
+2. **Correct the code:** make the minimal changes required to correct the failure so that it can run successfully when re-executed.
+3. **Refactor the code:** after the test runs successfully, check for redundancy or any possible code optimizations to enhance overall performance. Ensure that refactoring does not affect the external behavior of the program.
+
+In a more graphical representation, this phases are often referred as light cycles:
+
+1. Create a test that fails: _RED_
+2. Fix the failure: _GREEN_
+3. Refactor and repeat: any other color, often _BLUE_
+
+![TDD cycle](https://cdn.codecentric.de/20210310101546/tdd_cycle.png)
+
+### Example
+
+1. Writing a test that fails on a function that returns the string `Hello, world!`
+
+```go
+func TestMyFuncHello(t *testing.T) {
+  result := MyFuncHello()
+  assert.Equal(t, "Hello, World!", result)
+}
+```
+
+This is the minimum code required to compile creating the requested function:
+```go
+func MyFuncHello() string {
+  result := ""
+  return result
+}
+```
+
+This will fail because expected string is different from empty string currently retrieved. This is a _RED_ light.
+
+2. Change the code to pass the test
+
+The function updated: 
+```go
+func MyFuncHello() string {
+  result := "Hello, World!"
+  return result
+}
+```
+
+Now the test will pass. This is a _GREEN_ light.
+
+3. Refactor to optimize or for readability
+
+Little refactor: 
+```go
+func MyFuncHello() string {
+  return "Hello, World!"
+}
+```
+
+Repeat if required to fulfill the required requierements.
+
+### Benefits
+
+- Forces creation of optimized code.
+- Helps developers better analyze and understand requirements and request clarity when they are not adequately defined.
+- Addition and testing of new functionalities become much easier in the latter stages of development.
+- Test coverage is much higher compared to the conventional development models. 
+- Enhances the productivity of the developer and leads to the development of a codebase that is flexible and easy to maintain.
+
+### Aditional resources
+
+* [Wikipedia:TDD](https://en.wikipedia.org/wiki/Test-driven_development)
+* [Video:TDD What? Why? And How?](https://www.youtube.com/watch?v=llaUBH5oayw&list=PLwLLcwQlnXByqD3a13UPeT4SMhc3rdZ8q)
+* [blog-post:TDD Tutorial](http://agiledata.org/essays/tdd.html)
+* [blog-post:Introduction to TDD](https://www.guru99.com/test-driven-development.html)
+* [blog-post:Golang Testing with TDD](https://williaminfante.medium.com/golang-testing-with-tdd-e548d8be776)
+
 ## How to create a test in Go
 Now you know the importance of TDD and a brief introduction to the methodology, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
 This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
@@ -179,7 +256,29 @@ In this case, the struct that represents the state of the test is called `MyTest
 
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
 
-[Ejercicio: (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-002)
+## Exercise
+
+This time the challenge is the children's game [Fizz Buzz](https://en.wikipedia.org/wiki/Fizz_buzz#Play).
+
+You have to implement a function that receives an integer and returns a string, the string must be the result of applying the Fizz Buzz algorithm to the integer. It shouldn't be a difficult task, the idea is to develop this function by using the TDD methodology, this is, write a test that compiles but fails, then fix the function to pass the test, after that try to refactor the function if is posible to optimize it, and then repeat creating a new test, until all the cases are covered. The cases to caver in this case should be all the possible outcomes of the function: 
+
+* A number (as string)
+* "Fizz" for multiples of 3
+* "Buzz" for multiples of 5
+* "Fizz Buzz" for multiples of 3 and 5 simultaneously
+
+Sample of expected behavior:
+```
+input: 1, output: "1"
+input: 2, output: "2"
+input: 3, output: "Fizz"
+input: 4, output: "4"
+input: 5, output: "Buzz"
+...
+input: 15, output: "Fizz Buzz"
+```
+
+This [video](https://www.youtube.com/watch?v=yfP_v6qCdcs&list=PLwLLcwQlnXByqD3a13UPeT4SMhc3rdZ8q&index=17) explains how to implement this exercise step by step the method using python, it can be helpfull to follow. _Hint: the `strconv` library can be used to convert an integer to string._
 
 # Aditional resources
 * [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
