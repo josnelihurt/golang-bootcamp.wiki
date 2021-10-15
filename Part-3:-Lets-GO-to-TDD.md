@@ -7,5 +7,199 @@ https://en.wikipedia.org/wiki/Test-driven_development
 [Metodología: Rojo Verde Rojo Verde (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-001)
 
 [Go specific](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-josh-001)
+## How to create a test in Go
+Now you know the importance of TDD and a brief introduction to the methodology, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
+This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
+
+### My first test function
+How does Go identify a test function within our code? Well, it is pretty simple as everything in go. Every test function must start with the prefix `Test` and it must be written on a file with the suffix `_test.go` in its name. Please see the following example:
+
+```go
+func TestMyFunction(t *testing.T) {
+  //Your test goes here
+}
+```
+
+Let's talk about the naming of the test function, shall we?. The `go` way of naming function is to use `PascalCase` or `camelCase`, in the exported functions it is `PascalCase`, which means all the test functions should be marked as exported. In addition to that is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. In this example, the function under test is `MyFunction`, pretty clear, isn't it?
+
+Moving our attention to the arguments of the function `TestMyFunction`. You may have noticed there are no return variables from a testing function. This means that we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to T struct from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So consider an example where we have a test that fails based on the result of the function `MyFunction`.
+
+```go
+package hello_testing
+
+import (
+  "testing"
+)
+
+var(
+  state = false
+)
+
+func MyFunction() bool {
+  state = !state
+  return state
+}
+
+func TestMyFunction(t *testing.T) {
+  result := MyFunction()
+  if result {
+    t.Errorf("MyFunction returns true", result)
+  }
+  t.Log("Success")
+}
+```
+
+As it is been shown on the code, `testing.T` provides the functionality to report the state (`t.Errorf`) of the tests and also some logging capabilities (`t.Log`). This way could be enough for some developers, but over time you will see that writing code in this fashion tends to be tedious and it doesn't look particularly compact. So what is the solution? Here is where we introduce another package into our scene, this is [testify](https://github.com/stretchr/testify) as the author may say `testifying that your code will behave as you intend`
+
+### Testify
+
+Testify is a powerful library with some `packages` to support the unit test creation. The main functionalities include compact assertion, mocking capabilities, and testing suites. Before continuing with this section please read about the [installation](https://github.com/stretchr/testify#installation) process. In addition to that also it is important to expand your knowledge through a good review of all the capabilities of the library, so please refer to the documentation [testify](https://github.com/stretchr/testify), remember this is just a BootCamp to help you get on board.
+
+Now let's rewrite our test example into something that uses `testify` 
+
+```go
+package hello_testing
+
+import (
+  "testing"
+  "github.com/stretchr/testify/assert"
+)
+
+var(
+  state = false
+)
+
+func MyFunction() bool {
+  state = !state
+  return state
+}
+
+func TestMyFunction(t *testing.T) {
+  result := MyFunction()
+  assert.False(t, result)
+  t.Log("Success")
+}
+```
+
+Please notice how we have replaced the `if` statement and `t.Errorf` statement from the previous example with a single line `assert.False`. Here is where the `assert` package comes in handy, it provides some function to validate if a result is `false`, `true`, `nil`, equals to an expected value, or if it is an error. So open the package and explore its functions [link](https://pkg.go.dev/github.com/stretchr/testify/assert).
+
+At this point, you should be ready to start applying tests to your existing code. But we can go even further to accomplish some testability characteristics: controllability, observability, isolateability, separation of concerns, understandability, automatability, and heterogeneity. With these characteristics in mind, we will be able to provide  better software, and here is where TDD will impact your development process if you need to review these concepts please take a look into [link1](https://en.wikipedia.org/wiki/Software_testability) [link2](https://muuktest.com/blog/building-testability-in-software-engineering/)
+
+### Test tables vs suites
+If you have written code using TDD before, you may have notice that the amount of testing code introduce to support the development could be large. So if we don't have a good pattern to follow it cant result in having a single function with a ton of line that it is incomprehensive, thus unmaintainable. For that reason, during this section, we are gonna introduce test tables and test suites, these are just a way to organize your tests. The discussion of which of those patterns is better we will leave it open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
+
+#### Test Tables
+
+The idea behind test tables is to separate the scenarios from the acting scene, so in the first part we need to define all the test cases, and then we will define our scene. What does contains the test cases, essentially data, the input and the expected output and in more advanced testing ways, functional way, the assertions. Finally in the scene, we place the three basics steps of the testing scene, `prepare`, `act`, and `assert`. In the `prepare` subsection, we define all the auxiliary objects and artifacts to be used in our test. On the other hand, the `act` subsection is where we actually call the code that is intended to be tested. Finally in the `assert` subsection, is where the assertions are done, using the expected results on the test cases. To wrap up the idea the scene is something that is repetitive so it could be formed in a loop that iterates over the test cases. So here is the corresponding example:
+
+```go
+package hello_testing
+
+import (
+  "testing"
+  "github.com/stretchr/testify/assert"
+)
+
+
+func Invert(input bool) bool {
+	return !input
+}
+
+func TestInvert(t *testing.T) {
+	testCases := []struct {
+		name           string
+		input          bool
+		expectedResult bool
+	}{
+		{
+			name:           "validate is true on false input",
+			input:          false,
+			expectedResult: false,
+		},
+		{
+			name:           "validate is false on true input",
+			input:          false,
+			expectedResult: false,
+		},
+	}
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			// Prepare
+			//Nothing to prepare in this case
+
+			// Act
+			result := Invert(tt.input)
+
+			// Assert
+			assert.Equal(t, tt.expectedResult, result)
+		})
+	}
+}
+```
+
+Well, that's a lot of code to process, try to identify the parts of the test. `testCases` variable is a slice of an anonymous struct, defined in the same line with the fields, `name`, `input`, and `expectedResult`. Every element in the slice represents a new test case, in this example, we have to test cases one for every condition that our function under test needs to meet. Then we have a `for` loop that iterates over the slice `testCases` and only grabs `tt`. `tt` is the current test case for each loop iteration. 
+
+Then the `t.Run` method is been invoked to run the scene in a child of the original `t` argument of the function `TestInvert`. The first argument of the function `t.Run` is the name of the current test, and we use the field name from the test case, please provide a good name to your tests the next time you visit your code it will be easier to read. Then, the second parameter accepts a function with the same signature of a testing function, here is where the scene is place. What are the advantages of doing tests in this way, simplicity, and compactness
+
+
+#### Test suites
+This approach is more conventional, it is also called `fixtures` in other languages. The idea behind this approach is to have an object to represents the state of the current test. And to this object or `struct` in the case of golang, we attach new cases by adding new methods for that specific suite. The basic structure of that test suite approach looks like this:
+
+
+```go
+package hello_testing
+
+import (
+    "testing"
+    "github.com/stretchr/testify/assert"
+    "github.com/stretchr/testify/suite"
+)
+
+type MyTestSuite struct {
+    suite.Suite
+    someVariable int
+}
+
+func TestMyTestSuite(t *testing.T) {
+    suite.Run(t, new(MyTestSuite))
+}
+
+func (suite *MyTestSuite) SetupTest() {
+    suite.someVariable = 1
+}
+
+func (suite *MyTestSuite) TestExample() {
+    assert.Equal(suite.T(), 1, suite.someVariable)
+    suite.Equal(5, suite.someVariable)
+}
+
+```
+
+In this case, the struct that represents the state of the test is called `MyTestSuite`. To be able to run the test we will need to implement a function that follows the requirement of a test function, remember that? Yes, it needs to start with the prefix `Test` that's the reason for `TestMyTestSuite` which is the entry point to our test. Here we allocate the space in memory to run `MyTestSuite`, this is performed by `suite.Run` part of `testify`. Then `testify` will call every one of the test methods in the `MyTestSuite` struct including the setup test where we can prepare the test scene. It is important to have a pointer receiver and not a copy receiver so every method can operate over the state of the test, which means make it fail. Finally, in the method, `TestExample` is where the scene can be placed. 
+
+In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
+
+# Aditional resources
+* [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
+* [video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
+* [podcast](https://changelog.com/gotime/184)
+* [podcast](https://changelog.com/gotime/174)
+* [blog-post:testing in golang](https://medium.com/@thejasbabu/testing-in-golang-c378b351002d)
+* [blog-post:writing unit tests](https://blog.alexellis.io/golang-writing-unit-tests/)
+* [blog-post:advanced testing in go](https://segment.com/blog/5-advanced-testing-techniques-in-go/)
+
+
+
+
+The testing functions included in your program can be executed directly from the command line using the `go test` command followed by the test name 
+
+Introducción a test en Go (Josh)
+ -archivos de pruebas, _test.go _ done
+ -librerias : on it
+ -como hacer una prueba en Go, como escribir la función de prueba: on it
+ -**testing tables** y suites
+ -interfaces y mockeabilidad
+ -paquetes de testing
+
 
 [Ejercicio: (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-002)
