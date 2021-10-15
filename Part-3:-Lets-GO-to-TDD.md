@@ -1,9 +1,10 @@
 ## How to create a test in Go
-Before jumping into TDD, let's see how to implement a test into golang. First of all, we need to mention that golang was designed with testing in mind. This means that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project [the `go` command](https://pkg.go.dev/cmd/go). 
-This is the `testing` package where you can find the basic functionality to create automated tests in Go, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
+Before jumping into TDD, let's see how to implement a test into Golang. First of all, we need to mention that Golang was designed with testing in mind. This means, that there is a package built into the language to provide basic testing functionalities. On the other hand, the `go` command has an option to run tests directly. Just by running `go test ./...` you will be able to run all tests on your project the [go command](https://pkg.go.dev/cmd/go). 
+
+This is the `testing` package where you can find the basic functionality to create automated tests in Golang, please read more about the `testing` package from the [documentation](https://pkg.go.dev/testing). 
 
 ### My first test function
-How does Go identify a test function within our code? Well, it is pretty simple as everything in go. Every test function must start with the prefix `Test` and it must be written on a file with the suffix `_test.go` in its name. Please see the following example:
+How does Golang identify a test function within our code? Well, it is pretty simple as everything in go. Every test function must start with the prefix `Test` and it must be written on a file with the suffix `_test.go` in its name. Please see the following example:
 
 ```go
 func TestMyFunction(t *testing.T) {
@@ -11,9 +12,9 @@ func TestMyFunction(t *testing.T) {
 }
 ```
 
-Let's talk about the naming of the test function, shall we?. The `go` way of naming function is to use `PascalCase` or `camelCase`, in the exported functions it is `PascalCase`, which means all the test functions should be marked as exported. In addition to that is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. In this example, the function under test is `MyFunction`, pretty clear, isn't it?
+Let's talk about the naming of the test function, shall we? The `go` way of naming function is to use `PascalCase` or `camelCase`, in the exported functions it is `PascalCase`, which means all the test functions should be marked as exported. In addition to that, it is a good practice to place the name of the function that we are testing after the word `Test`. With this, every new developer that jumps into your code could understand the intention of a test function. In this example, the function under test is `MyFunction`, pretty clear, isn't it?
 
-Moving our attention to the arguments of the function `TestMyFunction`. You may have noticed there are no return variables from a testing function. This means that we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to T struct from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So consider an example where we have a test that fails based on the result of the function `MyFunction`.
+Moving our attention to the arguments of the function `TestMyFunction`. You may have noticed there are no return variables from a testing function. This means we should keep track of our state in another way. Yes, input arguments hold the state of the test, the pointer to `T struct` from the [testing package](https://pkg.go.dev/testing#T) handles the test state. So consider an example, where we have a test that fails based on the result of the function `MyFunction`.
 
 ```go
 package hello_testing
@@ -40,11 +41,11 @@ func TestMyFunction(t *testing.T) {
 }
 ```
 
-As it is been shown on the code, `testing.T` provides the functionality to report the state (`t.Errorf`) of the tests and also some logging capabilities (`t.Log`). This way could be enough for some developers, but over time you will see that writing code in this fashion tends to be tedious and it doesn't look particularly compact. So what is the solution? Here is where we introduce another package into our scene, this is [testify](https://github.com/stretchr/testify) as the author may say `testifying that your code will behave as you intend`
+As it is been shown on the code, `testing.T` provides the functionality to report the state (`t.Errorf`) of the tests and also some logging capabilities (`t.Log`). This way could be enough for some developers, but over time you will see that writing code in this fashion tends to be tedious and it doesn't look particularly compact. So, what is the solution? Here is where we introduce another package into our scene, this is [testify](https://github.com/stretchr/testify) as the author may say `testifying that your code will behave as you intend`.
 
 ### Testify
 
-Testify is a powerful library with some `packages` to support the unit test creation. The main functionalities include compact assertion, mocking capabilities, and testing suites. Before continuing with this section please read about the [installation](https://github.com/stretchr/testify#installation) process. In addition to that also it is important to expand your knowledge through a good review of all the capabilities of the library, so please refer to the documentation [testify](https://github.com/stretchr/testify), remember this is just a BootCamp to help you get on board.
+Testify is a powerful library with some `packages` to support the unit test creation. The main functionalities include compact assertion, mocking capabilities, and testing suites. Before continuing with this section please read about the [installation](https://github.com/stretchr/testify#installation) process. In addition to that, it is important to expand your knowledge through a good review of all the capabilities of the library, so please refer to the documentation [testify](https://github.com/stretchr/testify), remember this is just a BootCamp to help you get on board.
 
 Now let's rewrite our test example into something that uses `testify` 
 
@@ -72,12 +73,12 @@ func TestMyFunction(t *testing.T) {
 }
 ```
 
-Please notice how we have replaced the `if` statement and `t.Errorf` statement from the previous example with a single line `assert.False`. Here is where the `assert` package comes in handy, it provides some function to validate if a result is `false`, `true`, `nil`, equals to an expected value, or if it is an error. So open the package and explore its functions [link](https://pkg.go.dev/github.com/stretchr/testify/assert).
+Please notice how we have replaced the `if` statement and `t.Errorf` statement from the previous example with a single line `assert.False`. Here is where the `assert` package comes in handy, it provides some function to validate if a result is `false`, `true`, `nil`, equals to an expected value, or if it is an error. So open the package and explore its [functions](https://pkg.go.dev/github.com/stretchr/testify/assert).
 
-At this point, you should be ready to start applying tests to your existing code. But we can go even further to accomplish some testability characteristics: controllability, observability, isolateability, separation of concerns, understandability, automatability, and heterogeneity. With these characteristics in mind, we will be able to provide  better software, and here is where TDD will impact your development process if you need to review these concepts please take a look into [link1](https://en.wikipedia.org/wiki/Software_testability) [link2](https://muuktest.com/blog/building-testability-in-software-engineering/)
+At this point, you should be ready to start applying tests to your existing code. But we can go even further to accomplish some testability characteristics: controllability, observability, isolateability, separation of concerns, understandability, automatability, and heterogeneity. With these characteristics in mind, we will be able to provide  better software, and here is where TDD will impact your development process. If you need to review these concepts, please take a look into [Software Testability](https://en.wikipedia.org/wiki/Software_testability) and [Building testability in software engineering](https://muuktest.com/blog/building-testability-in-software-engineering/)
 
 ### Test tables vs suites
-If you have written code using TDD before, you may have notice that the amount of testing code introduce to support the development could be large. So if we don't have a good pattern to follow it cant result in having a single function with a ton of line that it is incomprehensive, thus unmaintainable. For that reason, during this section, we are gonna introduce test tables and test suites, these are just a way to organize your tests. The discussion of which of those patterns is better we will leave it open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
+As the time goes by, the ammount of testing code grows rapidly. So if we don't have a good pattern to follow, it can result in having a single function with a ton of lines that it is incomprehensive, thus unmaintainable. For that reason, during this section, we are going to introduce **test tables** and **test suites**, these are just a way to organize your tests. The discussion of which of those patterns is better is open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
 
 #### Test Tables
 
@@ -171,9 +172,6 @@ In this case, the struct that represents the state of the test is called `MyTest
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
 
 ## Test Driven Development
-
-*ADD Intro here*(Joddy)
-
 TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writting clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
 
 The described cycle can be reduced to three phases:
