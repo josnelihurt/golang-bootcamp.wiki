@@ -171,8 +171,14 @@ In this case, the struct that represents the state of the test is called `MyTest
 
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
 
+
+
+** Interfaces JOSH!!!! **
+
+
+
 ## Test Driven Development
-TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writting clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
+TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writing clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
 
 The described cycle can be reduced to three phases:
 
