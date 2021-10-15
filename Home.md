@@ -5,7 +5,7 @@ Welcome to this BootCamp, here you will find a learning path to follow and becom
 ## Benefits of Go
 Here you can find a list of advantages of Go:
 * Simple and powerful language, easy to ramp up
-* Compiled language, multiplatform binaries without any VM [podcast](https://changelog.com/gotime/107)
+* Compiled language, multi-platform binaries without any VM: [podcast](https://changelog.com/gotime/107)
 * Insane compilation speed, compile in seconds 
 * Strong typed, no surprises on runtime [video](https://www.youtube.com/watch?v=40d26ZGfhR8)
 * Concurrency on mind, lightweight goroutines
@@ -13,31 +13,31 @@ Here you can find a list of advantages of Go:
 * Extensive built-in libraries
 
 ## Drawbacks of Go
-* Does not support generics planned to be included on go2 [podcast](https://changelog.com/gotime/98) [video](https://www.youtube.com/watch?v=O4V-s9YntNk)
+* Does not support generics, planned to be included on go2: [podcast](https://changelog.com/gotime/98) - [video](https://www.youtube.com/watch?v=O4V-s9YntNk)
 * function overloading, we don't have it here
 * Enforces strict rules
-* Not conventionally object-oriented [podcast](https://changelog.com/gotime/16) 
+* Not conventionally object-oriented programming: [podcast](https://changelog.com/gotime/16) 
 
-Want to see more? please consider this [video](https://www.youtube.com/watch?v=s_gRXOsrDAA)
+Want to see more? please consider this: [video](https://www.youtube.com/watch?v=s_gRXOsrDAA)
 
 
 ### Requisites:
-Self-motivation is a great point to start. Stay hungry to learn cool things with the language. you will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
+Self-motivation is a great point to start. Stay hungry to learn cool things with the language. You will need to have an open mind to break the mold if you come from a traditional language like C++, Java, or C#.
 
-so lets <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/2560px-Go_Logo_Blue.svg.png" width="60">
+So lets <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Go_Logo_Blue.svg/2560px-Go_Logo_Blue.svg.png" width="60">
 
 ## Part 1: Introduction to Go
 
-This part is intended to help you set up your environment to start writing golang code and turn it into binary applications. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-1:-Introduction-to-Go)
+This part is intended to help you set up your environment to start writing golang code, and turn it into binary applications. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-1:-Introduction-to-Go)
 
 
 ## Part 2: Language basics
 
-In this part, you can find resources related to the foundations of the language: types, packages, visibility, statements, function methods, and inheritance. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-2:-Language-basics)
+In this part, you can find resources related to the foundations of the language: types, packages, visibility, statements, function, methods, and composition. [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-2:-Language-basics)
 
 
 ## Part 3: Let's GO to TDD
-Test-driven development (TDD) is a software development process that aims to develop applications with high test coverage, using the requirements as its fundamental stone. The main benefit of following TDD is that it makes the developer focus on requirements before writing code. In contrast to the usual practice where, where unit tests are only written after code. Given the fast compilation time that golang provides is a fast developing experience using TDD in golang [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-3:-Lets-GO-to-TDD)
+Test-driven development (TDD) is a software development process that aims to develop applications with high test coverage, using the requirements as its fundamental stone. The main benefit of following TDD is that it makes the developer focus on requirements before writing code. In contrast, to the usual practice where unit tests are only written after code. Given the fast compilation time that golang provides, is a fast developing experience using TDD [continue ...](https://github.com/josnelihurt/golang-bootcamp/wiki/Part-3:-Lets-GO-to-TDD)
 
 
 ## Part 4: Concurrency in GO
