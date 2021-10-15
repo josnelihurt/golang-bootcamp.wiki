@@ -179,6 +179,8 @@ In this case, the struct that represents the state of the test is called `MyTest
 
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
 
+[Ejercicio: (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-002)
+
 # Aditional resources
 * [video:testing http](https://www.youtube.com/watch?v=hVFEV-ieeew)
 * [video:benchmarking](https://www.youtube.com/watch?v=hVFEV-ieeew)
@@ -191,15 +193,3 @@ In addition to that, the `suite` package provides the functionality to implement
 
 
 
-The testing functions included in your program can be executed directly from the command line using the `go test` command followed by the test name 
-
-Introducción a test en Go (Josh)
- -archivos de pruebas, _test.go _ done
- -librerias : on it
- -como hacer una prueba en Go, como escribir la función de prueba: on it
- -**testing tables** y suites
- -interfaces y mockeabilidad
- -paquetes de testing
-
-
-[Ejercicio: (Joddy)](https://github.com/josnelihurt/golang-bootcamp/wiki/tmp-joddy-002)
