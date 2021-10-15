@@ -7,7 +7,7 @@ Here you can find a list of advantages of Go:
 * Simple and powerful language, easy to ramp up
 * Compiled language, multi-platform binaries without any VM: [podcast](https://changelog.com/gotime/107)
 * Insane compilation speed, compile in seconds 
-* Strong typed, no surprises on runtime [video](https://www.youtube.com/watch?v=40d26ZGfhR8)
+* Strong typed, no surprises on runtime: [video](https://www.youtube.com/watch?v=40d26ZGfhR8)
 * Concurrency on mind, lightweight goroutines
 * Memory safety, automatic garbage collection
 * Extensive built-in libraries
