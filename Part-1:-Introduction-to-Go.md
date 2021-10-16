@@ -1,6 +1,6 @@
 ## Installation
 
-On this first part, we will get a Golang environment up and running, so let's get ready to start coding amazing stuffs :sunglasses:
+In this first part, we will get a Golang environment up and running, so let's get ready to start coding amazing stuff :sunglasses:
 
 To achieve that, we will face two ways to get and install Go in our Linux system (Yep, we use Linux 'cause it is amazing to work on that). 
 
