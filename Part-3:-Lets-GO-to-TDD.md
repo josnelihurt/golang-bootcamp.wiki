@@ -78,11 +78,11 @@ Please notice how we have replaced the `if` statement and `t.Errorf` statement f
 At this point, you should be ready to start applying tests to your existing code. But we can go even further to accomplish some testability characteristics: controllability, observability, isolateability, separation of concerns, understandability, automatability, and heterogeneity. With these characteristics in mind, we will be able to provide  better software, and here is where TDD will impact your development process. If you need to review these concepts, please take a look into [Software Testability](https://en.wikipedia.org/wiki/Software_testability) and [Building testability in software engineering](https://muuktest.com/blog/building-testability-in-software-engineering/)
 
 ### Test tables vs suites
-As the time goes by, the ammount of testing code grows rapidly. So if we don't have a good pattern to follow, it can result in having a single function with a ton of lines that it is incomprehensive, thus unmaintainable. For that reason, during this section, we are going to introduce **test tables** and **test suites**, these are just a way to organize your tests. The discussion of which of those patterns is better is open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
+As time goes by, the amount of testing code grows rapidly. So if we don't have a good pattern to follow, it can result in having a single function with a ton of lines that is incomprehensive, thus unmaintainable. For that reason, during this section, we are going to introduce **test tables** and **test suites**, these are just a way to organize your tests. The discussion of which of those patterns is better is open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
 
 #### Test Tables
 
-The idea behind test tables is to separate the scenarios from the acting scene, so in the first part we need to define all the test cases, and then we will define our scene. What does contains the test cases, essentially data, the input and the expected output and in more advanced testing ways, functional way, the assertions. Finally in the scene, we place the three basics steps of the testing scene, `prepare`, `act`, and `assert`. In the `prepare` subsection, we define all the auxiliary objects and artifacts to be used in our test. On the other hand, the `act` subsection is where we actually call the code that is intended to be tested. Finally in the `assert` subsection, is where the assertions are done, using the expected results on the test cases. To wrap up the idea the scene is something that is repetitive so it could be formed in a loop that iterates over the test cases. So here is the corresponding example:
+The idea behind test tables is to separate the scenarios from the acting scene, so in the first part we need to define all the test cases, and then we will define our scene. What does contains the test cases, essentially data, the input and the expected output and in more advanced testing ways, functional way, the assertions. Finally in the scene, we place the three basic steps of the testing scene, `prepare`, `act`, and `assert`. In the `prepare` subsection, we define all the auxiliary objects and artifacts to be used in our test. On the other hand, the `act` subsection is where we actually call the code that is intended to be tested. Finally in the `assert` subsection, is where the assertions are done, using the expected results on the test cases. To wrap up the idea the scene is something that is repetitive so it could be formed in a loop that iterates over the test cases. So here is the corresponding example:
 
 ```go
 package hello_testing
@@ -131,11 +131,11 @@ func TestInvert(t *testing.T) {
 
 Well, that's a lot of code to process, try to identify the parts of the test. `testCases` variable is a slice of an anonymous struct, defined in the same line with the fields, `name`, `input`, and `expectedResult`. Every element in the slice represents a new test case, in this example, we have to test cases one for every condition that our function under test needs to meet. Then we have a `for` loop that iterates over the slice `testCases` and only grabs `tt`. `tt` is the current test case for each loop iteration. 
 
-Then the `t.Run` method is been invoked to run the scene in a child of the original `t` argument of the function `TestInvert`. The first argument of the function `t.Run` is the name of the current test, and we use the field name from the test case, please provide a good name to your tests the next time you visit your code it will be easier to read. Then, the second parameter accepts a function with the same signature of a testing function, here is where the scene is place. What are the advantages of doing tests in this way, simplicity, and compactness
+Then the `t.Run` method is been invoked to run the scene in a child of the original `t` argument of the function `TestInvert`. The first argument of the function `t.Run` is the name of the current test, and we use the field name from the test case, please provide a good name to your tests the next time you visit your code it will be easier to read. Then, the second parameter accepts a function with the same signature of a testing function, here is where the scene is placed. What are the advantages of doing tests in this way, simplicity, and compactness
 
 
 #### Test suites
-This approach is more conventional, it is also called `fixtures` in other languages. The idea behind this approach is to have an object to represents the state of the current test. And to this object or `struct` in the case of golang, we attach new cases by adding new methods for that specific suite. The basic structure of that test suite approach looks like this:
+This approach is more conventional, it is also called `fixtures` in other languages. The idea behind this approach is to have an object that represents the state of the current test. In the case of Golang a `struct`, we attach new cases by adding new methods for that specific suite. The basic structure looks like this:
 
 
 ```go
@@ -167,26 +167,26 @@ func (suite *MyTestSuite) TestExample() {
 
 ```
 
-In this case, the struct that represents the state of the test is called `MyTestSuite`. To be able to run the test we will need to implement a function that follows the requirement of a test function, remember that? Yes, it needs to start with the prefix `Test` that's the reason for `TestMyTestSuite` which is the entry point to our test. Here we allocate the space in memory to run `MyTestSuite`, this is performed by `suite.Run` part of `testify`. Then `testify` will call every one of the test methods in the `MyTestSuite` struct including the setup test where we can prepare the test scene. It is important to have a pointer receiver and not a copy receiver so every method can operate over the state of the test, which means make it fail. Finally, in the method, `TestExample` is where the scene can be placed. 
+In this case, the struct that represents the state of the test is called `MyTestSuite`. To be able to run the test we will need to implement a function that follows the requirement of a test function, remember that? Yes, it needs to start with the prefix `Test` that's the reason for `TestMyTestSuite` function, which is the entry point to our test. Here we allocate the space in memory to run `MyTestSuite`, this is performed by the `suite.Run` function part of `testify` library. Then `testify` will call every one of the test methods in `MyTestSuite` struct including the setup test, where we can prepare the test scene. It is important to have a pointer receiver and not a copy receiver so every method can operate over the test state, which means make it fail. Finally, in the method, `TestExample` is where the scene can be placed. 
 
-In addition to that, the `suite` package provides the functionality to implement methods to be called before the SetUp of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the testify documentation to explore more.
-
-
-
-** Interfaces JOSH!!!! **
+In addition to that, the `suite` package provides the functionality to implement methods to be called before the setup of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the [testify documentation](https://pkg.go.dev/github.com/stretchr/testify@v1.7.0/suite) to explore more.
 
 
 
-## Test Driven Development
-TDD for short, is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is understand the requirements or design before writing any functional code, and only then writing clean code that works. As a result you will always be improving the quality of your design, thereby making it easier to work with in the future.
+**** Interfaces JOSH!!!! ****
+
+
+
+## Test-Driven Development
+TDD for short is a software development methodology that focuses on creating unit test cases before developing the actual code. It relies on an iterative approach, where developers start creating small test cases for every feature based on their initial understanding. The goal of TDD is to understand the requirements and design before writing any functional code, then write the actual code. As a result, you will always be improving the quality of your design, thereby making it easier to work with in the future.
 
 The described cycle can be reduced to three phases:
 
 1. **Create unit test case** to verify the functionality of one specific feature, for this, the test must compile so it can be executed. In most cases, the test is meant to fail.
 2. **Correct the code**, make the minimal changes required to correct the failure, so it can run successfully when re-executed.
-3. **Refactor the code** after the test runs successfully, check for redundancy or any possible code optimizations to enhance overall performance. Ensure that refactoring does not affect the external behavior of the program.
+3. **Refactor the code** after the test runs successfully, check for redundancy or any possible code optimizations to enhance overall performance. Ensure that refactoring does not break any other test.
 
-In a more graphical representation, this phases are often referred as light cycles:
+In a more graphical representation, these phases are often referred to as light cycles:
 
 1. Create a test that fails: _RED_
 2. Fix the failure: _GREEN_
@@ -213,7 +213,7 @@ func MyFuncHello() string {
 }
 ```
 
-This will fail because expected string is different from empty string currently retrieved. This is a _RED_ light.
+This will fail because the expected string is different from the empty string currently retrieved. This is a _RED_ light.
 
 2. Change the code to pass the test
 
@@ -236,12 +236,12 @@ func MyFuncHello() string {
 }
 ```
 
-Repeat if required to fulfill the required requierements.
+Repeat if required to fulfill the requirements.
 
 ### Benefits
 
 - Forces creation of optimized code.
-- Helps developers better analyze and understand requirements and request clarity when they are not adequately defined.
+- Helps developers better analyze and understand requirements and request clarity when they are not well defined.
 - Addition and testing of new functionalities become much easier in the latter stages of development.
 - Test coverage is much higher compared to the conventional development models. 
 - Enhances the productivity of the developer and leads to the development of a codebase that is flexible and easy to maintain.
