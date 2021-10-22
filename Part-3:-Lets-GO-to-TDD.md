@@ -81,7 +81,6 @@ At this point, you should be ready to start applying tests to your existing code
 As time goes by, the amount of testing code grows rapidly. So if we don't have a good pattern to follow, it can result in having a single function with a ton of lines that is incomprehensive, thus unmaintainable. For that reason, during this section, we are going to introduce **test tables** and **test suites**, these are just a way to organize your tests. The discussion of which of those patterns is better is open for your decision, even if you have a different approach reach us and let us know, this repository is open to receive help.
 
 #### Test Tables
-
 The idea behind test tables is to separate the scenarios from the acting scene, so in the first part we need to define all the test cases, and then we will define our scene. What does contains the test cases, essentially data, the input and the expected output and in more advanced testing ways, functional way, the assertions. Finally in the scene, we place the three basic steps of the testing scene, `prepare`, `act`, and `assert`. In the `prepare` subsection, we define all the auxiliary objects and artifacts to be used in our test. On the other hand, the `act` subsection is where we actually call the code that is intended to be tested. Finally in the `assert` subsection, is where the assertions are done, using the expected results on the test cases. To wrap up the idea the scene is something that is repetitive so it could be formed in a loop that iterates over the test cases. So here is the corresponding example:
 
 ```go
@@ -171,10 +170,71 @@ In this case, the struct that represents the state of the test is called `MyTest
 
 In addition to that, the `suite` package provides the functionality to implement methods to be called before the setup of the suite or even before every test case. And the corresponding teardown of the function. Please refer to the [testify documentation](https://pkg.go.dev/github.com/stretchr/testify@v1.7.0/suite) to explore more.
 
+### Mocks to improve testing 
+Usually, when we start the development of a specific feature, we write small functions what doesn't depend on other functions or libraries. Just our code to handle this feature you may say, then while the complexity grows we need to apply software concepts into our development. These concepts can take place in form of separation of concerns, single responsibility principles some of them included in the [SOLID](https://en.wikipedia.org/wiki/SOLID) concepts, but then you may realize that your `object` is not a single element isolated in a bunch of functions. The object needs to high have [cohesion](https://en.wikipedia.org/wiki/Single-responsibility_principle) and low [coupling](https://www.coursera.org/lecture/object-oriented-design/1-3-1-coupling-and-cohesion-q8wGt) in the software, wait but how can we achieve these two concepts at the same time? I really encourage you to take a look at the Object-Oriented Programming paradigm if you don't know the answer. For how said `interfaces` let's take a look at them in Golang for testability purposes. 
 
 
-**** Interfaces JOSH!!!! ****
+An ‘interface’ is a contract that entirely describes the behavior of an element or object, the behavior is what it does, not what state it has. This is the basic difference between `behavior` and `data` in software, having this in mind we can safely say that an interface is the only thing an object needs to know about a dependency. Through that interface the object that we are developing, let's call it unit under test `uut`, can interact with the dependency. Now consider the following example:
 
+```go
+type dependecy struct {
+	myData int
+}
+
+func (d *dependecy) count() int {
+	d.myData++
+	return d.myData
+}
+
+type uut struct {
+	myDependecy dependecy
+}
+
+func newUut(c dependecy) *uut{
+	return &uut{
+		dependecy: c,
+	}
+}
+
+func (u *uut) offset(x int) int {
+	i := x + u.myDependecy.count()
+	return i
+}
+```
+
+Does `uut` really need to know the data in `myDependecy`? No, it only needs to know how to interact with that dependency. You may be yelling at the screen but what is the deal if after all the code just works? why do we need to add more code it seems more complex. Well there are several reasons to not depend on specifications but accept abstractions, and here we are going to show you the testability reason, and it is quite simple, you want to test only the functionality that you are developing, you want to test your unit under test. That it is called unit test. So let's refactor the code to accept an interface for `myDependecy.count()` shall we?
+
+```go 
+type dependecy struct {
+	myData int
+}
+
+func (d *dependecy) count() int {
+	d.myData++
+	return d.myData
+}
+
+type counter interface{
+	func count() int
+}
+
+type uut struct {
+	myDependecy counter
+}
+
+func newUut(c counter) *uut{
+	return &uut{
+		myDependecy: c,
+	}
+}
+
+func (u *uut) offset(x int) int {
+	i := x + u.myDependecy.count()
+	return i
+}
+```
+
+The code works just fine and now we can replace `myDependecy` field in the `uut` with something that acts as the real dependency but without the need to have it. That is a [mock](https://en.wikipedia.org/wiki/Mock_object), in Golang we have different approaches to creating mocks, the first and the most evident is to create an object that implements the interface and load it with the responses that we need. This process can be repetitive and boring, to solve this pitfall we can use another part of testify, which is the mock package [give it a try](https://pkg.go.dev/github.com/stretchr/testify/mock)
 
 
 ## Test-Driven Development
@@ -292,6 +352,9 @@ This [video](https://www.youtube.com/watch?v=yfP_v6qCdcs&list=PLwLLcwQlnXByqD3a1
 * [blog-post:testing in golang](https://medium.com/@thejasbabu/testing-in-golang-c378b351002d)
 * [blog-post:writing unit tests](https://blog.alexellis.io/golang-writing-unit-tests/)
 * [blog-post:advanced testing in go](https://segment.com/blog/5-advanced-testing-techniques-in-go/)
+* [interfaces code review](https://github.com/golang/go/wiki/CodeReviewComments#interfaces)
+* [thinking about interfaces in Go](https://www.integralist.co.uk/posts/go-interfaces/)
+* [video about interfaces](https://www.youtube.com/watch?v=qJKQZKGZgf0)
 
 
 
