@@ -82,11 +82,18 @@ In golang, we have some options to build and run our code. The first one consist
 go run hw.go
 ```
 It would show you the `hello world` print
-```
+```sh
 $ go run hw.go 
 Hello world!
 ```
 
+The second approach consist on generate and run an executable binary.
+```sh
+go build hw.go
+./main
+```
+
+for more information about build and compile Golang files, please check the [official documentation](https://golang.org/doc/tutorial/compile-install)
 
 -----------
 Instación go  (Sebas)
