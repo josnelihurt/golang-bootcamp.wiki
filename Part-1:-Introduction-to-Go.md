@@ -93,7 +93,7 @@ go build hw.go
 ./main
 ```
 
-for more information about build and compile Golang files, please check the [official documentation](https://golang.org/doc/tutorial/compile-install)
+For more information about to build and compile Golang files, please check the [official documentation](https://golang.org/doc/tutorial/compile-install)
 
 -----------
 Instación go  (Sebas)
