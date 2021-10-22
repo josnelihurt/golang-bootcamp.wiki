@@ -63,6 +63,31 @@ Once having `vscode` up and running, please go to the extensions tab and install
 
 ![Installed extensions](https://github.com/josnelihurt/golang-bootcamp/blob/main/docs/images/Introduction_to_Go/vscode_extensions.png)
 
+## I'ts time to hello world in Golang
+
+Let's create a new file called `hw.go` and write the next code:
+```go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello world!")
+}
+```
+
+In golang, we have some options to build and run our code. The first one consist on use `go run` that basically builds an run the code without generating a binary file.
+
+```
+go run hw.go
+```
+It would show you the `hello world` print
+```
+$ go run hw.go 
+Hello world!
+```
+
+
 -----------
 Instación go  (Sebas)
 IDE
