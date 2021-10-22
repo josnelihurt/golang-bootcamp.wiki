@@ -52,7 +52,7 @@ sudo dpkg -i code_1.61.0-1633631387_amd64.deb
 _NOTE: the name of the deb package can be different from the example._
 
 Once you have already `vscode` installed, execute it just typing `vscode` in your terminal. This command launches the IDE.
-*PASTE IMAGE HERE*(Sebas)
+![](https://github.com/josnelihurt/golang-bootcamp/blob/main/docs/images/Introduction_to_Go/basic_vscode.png)
 
 ## Installing plugins
 
@@ -60,7 +60,8 @@ Once having `vscode` up and running, please go to the extensions tab and install
 * Go [source](https://marketplace.visualstudio.com/items?itemName=golang.Go)
 * Code Spell checker [source](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
 * Gitlens...
-*PASTE IMAGE HERE*(Sebas)
+
+![Installed extensions](https://github.com/josnelihurt/golang-bootcamp/blob/main/docs/images/Introduction_to_Go/vscode_extensions.png)
 
 -----------
 Instación go  (Sebas)
