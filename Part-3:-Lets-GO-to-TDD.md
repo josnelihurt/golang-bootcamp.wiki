@@ -202,7 +202,7 @@ func (u *uut) offset(x int) int {
 }
 ```
 
-Does `uut` really need to know the data in `myDependecy`? No, it only needs to know how to interact with that dependency. You may be yelling at the screen, but what is the deal if after all the code just works? why do we need to add more code it seems more complex. Well, there are several reasons to not depend on specifications but accept abstractions. Here we show you the testability reason, and it is quite simple, you want to test only the functionality that you are developing, you want to test your unit under test `uut`. So let's refactor the code to accept an interface for `myDependecy.count()`, shall we?
+Does `uut` really need to know the data in `myDependecy`? No, it only needs to know how to interact with that dependency. You may be yelling at the screen, saying "what is the deal",  after all the code just works? why do we need to add more code it seems more complex. Well, there are several reasons to not depend on specifications but accept abstractions. Here we show you the testability reason, and it is quite simple, you want to test only the functionality that you are developing, you want to test your unit under test `uut`. So let's refactor the code to accept an interface for `myDependecy.count()`, shall we?
 
 ```go 
 type dependecy struct {
