@@ -21,7 +21,6 @@ The keyword `message` identifies a struct of data, in this example, it represent
 ```go
 // The car service definition.
 service CarStock {
-  // Sends a greeting
   rpc GetCars (GetCarsRequest) returns (GetCarsResponse) {}
 }
 
@@ -32,7 +31,7 @@ message GetCarsRequest {
 
 // The response message
 message GetCarsResponse {
-  Car message = 1;
+  repeated Car message = 1;
 }
 
 message Car {
@@ -45,12 +44,15 @@ message Car {
 
 ```
 
-It is quite common that you 
+It is quite common that you create a `message` a tuple of request-response messages for every `rpc` method. Inside every request-response, you add the message that you have previously defined. The only keyword that you may be wondering what is it is `repeated`, repeated represents a slice or array on the final programming language. 
 
 ## Example walkthrough of working with gRPC 
+Since repeating the same examples of creating a simple 
 [justforfunc #31: gRPC Basics](https://www.youtube.com/watch?v=uolTUtioIrc)
 
 ## Resources
 
 [Introduction to gRPC](https://www.youtube.com/watch?v=hNFM2pDGwKI)
+[Building high-performance microservices with Kubernetes, Go, and gRPC (Google Cloud Next '17)](https://www.youtube.com/watch?v=YiNt4kUnnIM)
+[podcast](https://changelog.com/gotime/61)
 
