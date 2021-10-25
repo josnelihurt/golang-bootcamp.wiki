@@ -56,10 +56,10 @@ Once you have already `vscode` installed, execute it just typing `vscode` in you
 
 ## Installing plugins
 
-Once having `vscode` up and running, please go to the extensions tab and install the next list of recommendable plugins:
+The next step is to go to the extensions tab and install the next list of recommendable plugins:
 * Go [source](https://marketplace.visualstudio.com/items?itemName=golang.Go)
 * Code Spell checker [source](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
-* Gitlens...
+* Gitlens [source]()
 
 ![Installed extensions](https://github.com/josnelihurt/golang-bootcamp/blob/main/docs/images/Introduction_to_Go/vscode_extensions.png)
 
