@@ -1,3 +1,14 @@
+Qué es concurrencia, concurrencia vs paralelismo, apoyo 
+concurrency in Golang, y porque es bueno Golang la razón historica
+goroutines  
+mutex
+deadlocks
+channels in deep
+the context
+revisar por su parte:
+* Patrones, listar
+
+Ejercicio, la db en ram en mapa con multiples creaciones y que tengan que usar un mecanismo diferente a mutex
 
 
 https://www.youtube.com/watch?v=LSzR0VEraWw
