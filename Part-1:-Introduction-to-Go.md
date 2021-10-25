@@ -1,3 +1,5 @@
+## vender go (Sebas)
+
 ## Installation
 
 In this first part, we will get a Golang environment up and running, so let's get ready to start coding amazing stuff :sunglasses:
@@ -63,7 +65,7 @@ The next step is to go to the extensions tab and install the next list of recomm
 
 ![Installed extensions](https://github.com/josnelihurt/golang-bootcamp/blob/main/docs/images/Introduction_to_Go/vscode_extensions.png)
 
-## I'ts time to hello world in Golang
+## It's time to "hello world" in Golang
 
 Let's create a new file called `hw.go` and write the next code:
 ```go
@@ -76,12 +78,12 @@ func main() {
 }
 ```
 
-In golang, we have some options to build and run our code. The first one consist on use `go run` that basically builds an run the code without generating a binary file.
+In Golang, we have some options to build and run our code. The first one consist on use `go run` that basically builds and run the code without generating a binary file.
 
 ```
 go run hw.go
 ```
-It would show you the `hello world` print
+It shows you the `hello world` print
 ```sh
 $ go run hw.go 
 Hello world!
@@ -98,17 +100,7 @@ For more information about to build and compile Golang files, please check the [
 ## Challenge
 Create a Golang program that receives a string via program parameter and print the reverse of that
 
------------
-Instación go  (Sebas)
-IDE
-Configuración
-- Plugins 
-Hello World GO !!!
-Comandos para compilar, build, link donde está explicado documentación 
-
-Objetivos tener un binario compilado
-
-
-#### Project 1: My first Go program
-[project description]
-Screenshot, qué se requiere? 
+```sh
+./main hello
+output: olleh
+```
