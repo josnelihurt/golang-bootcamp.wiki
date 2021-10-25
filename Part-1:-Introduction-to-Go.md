@@ -95,6 +95,9 @@ go build hw.go
 
 For more information about to build and compile Golang files, please check the [official documentation](https://golang.org/doc/tutorial/compile-install)
 
+## Challenge
+create a Golang program that receives a string via program parameter and print the reverse of that
+
 -----------
 Instación go  (Sebas)
 IDE
