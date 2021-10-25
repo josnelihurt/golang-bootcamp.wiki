@@ -202,7 +202,7 @@ func (u *uut) offset(x int) int {
 }
 ```
 
-Does `uut` really need to know the data in `myDependecy`? No, it only needs to know how to interact with that dependency. You may be yelling at the screen, saying "what is the deal",  after all the code just works? why do we need to add more code it seems more complex. Well, there are several reasons to not depend on specifications but accept abstractions. Here we show you the testability reason, and it is quite simple, you want to test only the functionality that you are developing, you want to test your unit under test `uut`. So let's refactor the code to accept an interface for `myDependecy.count()`, shall we?
+Does `uut` really need to know the data in `myDependecy`? No, it only needs to know how to interact with that dependency. You may be yelling at the screen, saying "what is the deal",  after all the code just works? Why do we need to add more code? It seems more complex. Well, there are several reasons to not depend on specifications but accept abstractions. Here we show another testability reason, you want to test only the functionality that you are developing. So let's refactor the code to accept an interface for `myDependecy.count()`, shall we?
 
 ```go 
 type dependecy struct {
@@ -234,7 +234,7 @@ func (u *uut) offset(x int) int {
 }
 ```
 
-The code works just fine, and now we can replace `myDependecy` field in the `uut` with something else. This new element acts as the real dependency but without the need to have the real object. This element is called [mock](https://en.wikipedia.org/wiki/Mock_object), Golang has different approaches to creating mocks, the first and the most evident is to create an object that implements the interface and load it with the responses that we need. This process can be repetitive and boring, to solve this pitfall we can use another testify package, which is the mock package [give it a try](https://pkg.go.dev/github.com/stretchr/testify/mock)
+The code works just fine, and now we can replace `myDependecy` field in the `uut` with something else. This new element acts as the real dependency but without the need to have the real object. This element is called [mock](https://en.wikipedia.org/wiki/Mock_object), Golang has different approaches to creating mocks, the first and the most evident is to create an object that implements the interface. Then we can load it with the responses that we need to simulate. This process can be repetitive and boring, to solve this pitfall we can use another testify package, which is the mock package [give it a try](https://pkg.go.dev/github.com/stretchr/testify/mock)
 
 
 ## Test-Driven Development
