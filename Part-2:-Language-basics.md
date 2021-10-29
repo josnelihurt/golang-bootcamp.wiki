@@ -1,15 +1,15 @@
 # Golang fundamentals
 
-### Project 2: db in memory, cli application
-[project description]
+In this part, you learn about the language basics, from project organization through specific language syntax. As many other languages Golang has influences from different sources and programming languages, it is usually referred as a C-like programming language, but the reallity is that it has influences from Pascal, Modula-2, Oberon-2 and Alef. Golang takes the inspiration of packages from Modula-2, in the other hand Oberon-2 influenced the syntax for packages, imports and declaration. Nevertheless every language is highly conducted to the authors point of view and theirs necessities, in this case Robert Griesemer, Rob Pike, and Ken Thompson. All of them at Google by the year 2007. Golang was created as a solution from the complexity, as Rob Pike may say "the complexity is multiplicative". Form the years Golang has proven to be a simple language, easy to learn without too much verbosity in its veins, saying that let's go to a series of well documented description of the basics of Golang.  [link to The Go programming language]()
 
-
-### Special thanks 
-Juan Pablo Pizarro to the original author of this section, that was forked from https://github.com/juanpablopizarro/golang-bootcamp
+### Acknowledgments
+Special thanks to Juan Pablo Pizarro, who is the original author of this section. The initial text was reviewed and restructured to this bot-camp, if you want to follow the source text please visit this [link](https://github.com/juanpablopizarro/golang-bootcamp)
 
 ### Packages
-In Go, programs are structured using packages. The main function of a package should be in `package main`. If you create a project that does not have a package main then it means you are creating a library. Go's convetion says that the name of the package should match the last element of the import path. An import path is basically the path to the project from within your Go workspace.
-Now that we are talking about imports, go gives us the statement `import "<path>"` to import a specific package either from the standard library or some package in our go workspace. Example([GoPlay](https://goplay.space/#bB6DC_CV-bF)):
+In Go, programs are structured using packages . The main function of a package should be in `package main`. If you create a project that does not have a package main then it means you are creating a library. Go's convetion says that the name of the package should match the last element of the import path. By the time this boot-camp was written there are two ways of handling packages. The first one is by the `GOPATH` which was used before go version #####. And the second way is through the usage of the go modules, this is an special feature first introduced on go version ###. This option is more flexible because it doesn't require to have an environment variable with defined, and now you may have Golang source code in whichever folder on your system.  
+
+
+Golang gives us the statement `import "<path>"` to import a specific package either from the standard library or some package in our go workspace. Example([GoPlay](https://goplay.space/#bB6DC_CV-bF)):
 ```golang
 package main
 
@@ -27,7 +27,7 @@ func main() {
 
 #### Exporting names
 If you've used Java then you probably already had fun with those endless method definitions, I'm talking about you `public static void main`.
-Go has no *specific* access modifiers like public or private. In Go, names are either package-level or public. And you do this by making the first letter of the name be a capital letter. When you import a package you can only refer to those names that start with a capital letter. For example([GoPlay](https://goplay.space/#CrFk7n7AWd6)):
+Go has no *specific* access modifiers like public or private, Golang is a minimalists language. In Golang, you may have exported or un-exported definitions, which means a variable, struct or interface can be accessed at the same package level only or accessed from outside the packages. By making the first letter of the name be a capital letter you are exporting the definition. When you import a package you can only refer to those names that start with a capital letter, the exported ones. For example([GoPlay](https://goplay.space/#CrFk7n7AWd6)):
 ```golang
 package main
 
@@ -43,7 +43,7 @@ func main() {
 
 }
 ```
-
+AQUI VOY
 ### Functions
 Functions in Go can take any number of arguments and return any number of results. The typical model in Go is to return the results you want plus an error, but we'll cover errors later.
 The return values of a function may be named, if so then Go will treat them as local variables to the scope of the function.  Example([GoPlay](https://goplay.space/#xPmMJhUXExA)):
@@ -703,6 +703,11 @@ func importantFunc() (string, error) {
 }
 ```
 **Exercise:** go to [Go tour error excercise](https://tour.golang.org/methods/20) and implement what it's requested.
+
+### Project 2: db in memory, cli application
+[project description]
+
+
 
 ### Recap
 You just read a bunch of text so lets do a set of questions, sort of like a recap, to test your knowledge. This list has not only questions but also exercises that you need to solve. We recommend you to put all this in a repository so that the instructors can see how are doing, do a bit of code review and help you with whatever difficulty you may be having.
