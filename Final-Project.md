@@ -13,8 +13,7 @@ Wait, what if in a specific moment, we want to choose between one or the other? 
 
 Not the end yet, to correctly and ensure that our services will work doesn0t matter the server, we have to containerize each part of this project ( Rest API, gRPC services, and Databases) with docker. 
 
-Finally, please write the documentation about all de development and al configs as much as possible, ( endpoints, how make s were set up the docker containers)
-
+Finally, please write the documentation about all development and configs as much as possible, ( endpoints, how the docker containers were configured)
 
 
 
