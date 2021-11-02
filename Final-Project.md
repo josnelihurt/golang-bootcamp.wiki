@@ -13,5 +13,7 @@ Wait, what if in a specific moment, we want to choose between one or the other? 
 
 Not the end yet, to correctly and ensure that our services will work doesn0t matter the server, we have to containerize each part of this project ( Rest API, gRPC services, and Databases) with docker. 
 
+Finally, please write the documentation about all de development and al configs as much as possible, ( endpoints, how to docker containers will set up)
+
 
 ![img](https://raw.githubusercontent.com/josnelihurt/golang-bootcamp/main/docs/dia/final_project.svg)
