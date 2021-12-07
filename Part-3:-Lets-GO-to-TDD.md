@@ -314,7 +314,7 @@ Repeat if required to fulfill the requirements.
 * [blog-post:Introduction to TDD](https://www.guru99.com/test-driven-development.html)
 * [blog-post:Golang Testing with TDD](https://williaminfante.medium.com/golang-testing-with-tdd-e548d8be776)
 
-## Exercise
+## Challenge
 
 This time the challenge is the children's game [Fizz Buzz](https://en.wikipedia.org/wiki/Fizz_buzz#Play).
 
