@@ -51,6 +51,8 @@ VSCode has a useful debug feature and Delve is a symbolic debugger for GoLang.
 
 Luckily, we can combine Delve with VSCode quite easily.
 
+## From the beginning
+
 ### Roadmap
 
 1. Installing Docker
