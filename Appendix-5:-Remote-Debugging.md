@@ -4,11 +4,11 @@ Remote debugging using VSCode.
 
 ## Problem it pretends to solve
 
-Sometimes happens it is really hard to debug an error when we work with a lot of integrated microservices and when most of them run into a remote and difficult-to-reach kubernetes cluster.
+Sometimes happens it is really hard to debug an error when we work with a lot of integrated microservices and when most of them runs into a remote and difficult-to-reach kubernetes cluster.
 
 What if we had an easy way to getup all of this environment into an accessible cluster?
 
-## Kubernetes and Minikube
+## Kubernetes and Minikube (and kubectl)
 
 As we know, Kubernetes  
 >"is a portable, extensible, open-source platform for managing containerized workloads and services" 
@@ -16,18 +16,21 @@ As we know, Kubernetes
 <https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/>  
 <https://blog.risingstack.com/the-history-of-kubernetes/>
 
-But is not an option (my personal opinion) to take the trouble to manually create and configure the entire Kubernetes ecosystem, which is full of its own microservices, its own networking rules, and all of this has to work like a Swiss watch.
+But is not an option (my personal opinion) to take the trouble to manually create and configure the entire Kubernetes ecosystem, which is full of its own microservices, its own networking rules and all of this has to work like a Swiss watch.
 
 ### Minikube, thanks for being there
 
 Fortunately, in July 2016 the k8s team released Minikube, a tool that makes it easy to run Kubernetes locally.
 
+\* kubectl is the CLI to communicate and interact with our local Minikube cluster.
+
 <https://minikube.sigs.k8s.io/docs/>
 
 ## Docker and Helm
 
-Docker is the most popular engine for containerizing applications. Even though it provides a platform for deploying and managing running applications, we are going to use the Docker client, which is the primary way to interact with the Docker daemon (dockerd), for our application image creation.
-This image will contain all the environment needed for our application to run into a container. while a container is a runnable instance of an image.
+Docker is the most popular engine for containerizing applications. Even though it provides a platform for deploy and managing running applications, we are going to use the Docker client, which is the primary way to interact with the Docker daemon (dockerd), for our application image creation.
+This image will contains all the environment needed to start a **debugging session** of our application running into a container.
+Finnally, a container is a runnable instance of an image.
 
 <https://docs.docker.com/get-started/overview/>
 
@@ -51,14 +54,14 @@ VSCode has a useful debug feature and Delve is a symbolic debugger for GoLang.
 
 Luckily, we can combine Delve with VSCode quite easily.
 
-## From the beginning
+## From the beginning (Ubuntu 18.04)
 
 ### Roadmap
 
 1. Installing Docker
-2. Installing Minikube
+2. Installing Minikube and kubectl
 3. Installing Helm
-4. Writing our application
+4. Writing and building our application
 5. Generating the Docker image
 6. Creating and installing the Helm Chart
 7. Debugging our application
@@ -78,7 +81,7 @@ Minikube: <https://minikube.sigs.k8s.io/docs/start/>
 
 ### 4. Writing and building our application
 
-For the purposes of this guide, we are going to run a very simple (and never forgotten) Hello World app.
+For the purposes of this guide we are going to run a very simple (and never forgotten) Hello World app.
 
 <https://github.com/josnelihurt/golang-k8s-debug-template/blob/main/cmd/main/main.go>
 
@@ -90,7 +93,7 @@ In order to build our application binary we have to run the following command:
 
     GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -gcflags=all='-N -l' -o $PRJ_DIR/bin/main $PRJ_DIR/cmd/main/main.go
 
-Let's explain some of these params.
+Let's explain some of this params.
 
 * GOOS=linux: the target operating system.
 * GOARCH=amd64: the target architecture.
@@ -101,6 +104,32 @@ Let's explain some of these params.
 
 >What is inlining? Inlining is the act of combining smaller functions into their respective callers. Is one of a class of fundamental optimizations performed automatically during the compilation process.  
 >Why is inlining important?
-Inlining is important for two reasons. The first is it removes the overhead of the function call itself. The second is it permits the compiler to more effectively apply other optimization strategies.
+Inlining is important for two reasons. The first is it removes the overhead of the function call itself. The second is it permits the compiler to more effectively apply other optimisation strategies.
+
+### 5. Generating the Docker image
+
+First, write the Dockerfile.
+
+```Dockerfile
+FROM golang:1.17.5-alpine AS debugger_srv
+
+RUN (echo 'nameserver 8.8.8.8' >> /etc/resolv.conf || echo "ok") && (apk add --no-cache bash git tzdata build-base ca-certificates && update-ca-certificates || echo "ok")
+RUN (echo 'nameserver 8.8.8.8' > /etc/resolv.conf || echo "ok") && (apk add --no-cache bash git tzdata build-base ca-certificates && update-ca-certificates || echo "ok")
+RUN go get github.com/go-delve/delve/cmd/dlv
+
+FROM debugger_srv
+WORKDIR /app
+COPY ./bin/main ./main
+RUN chmod 777 ./main
+EXPOSE 80 2345
+CMD ["dlv", "--listen=:2345", "--headless=true", "--api-version=2", "--accept-multiclient", "--log", "exec", "/app/main"]
+```
 
 
+Exec the following command to use the internal Minikube Docker Registry to store the built image. So, by installing the Helm Chart into Minikube, the image can be pulled from the internal registry.
+
+    eval $(minikube docker-env)
+
+Build the image
+
+    docker build -t local/$deployment_name -f $PRJ_DIR/Dockerfile $PRJ_DIR
