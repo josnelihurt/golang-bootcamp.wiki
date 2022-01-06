@@ -63,4 +63,17 @@ Luckily, we can combine Delve with VSCode quite easily.
 6. Creating and installing the Helm Chart
 7. Debugging our application
 
+### 1. Installing Docker
+
+<https://docs.docker.com/engine/install/ubuntu/>
+
+### 2. Installing Minikube and kubectl
+
+kubectl (not required): <https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/>  
+Minikube: <https://minikube.sigs.k8s.io/docs/start/>
+
+### 3. Installing Helm
+
+<https://helm.sh/docs/intro/install/>
+
 
