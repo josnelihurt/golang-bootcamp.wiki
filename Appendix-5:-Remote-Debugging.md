@@ -51,3 +51,14 @@ VSCode has a useful debug feature and Delve is a symbolic debugger for GoLang.
 
 Luckily, we can combine Delve with VSCode quite easily.
 
+### Roadmap
+
+1. Installing Docker
+2. Installing Minikube
+3. Installing Helm
+4. Writing our application
+5. Generating the Docker image
+6. Creating and installing the Helm Chart
+7. Debugging our application
+
+
