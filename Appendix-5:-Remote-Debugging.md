@@ -308,4 +308,4 @@ tolerations: []
 affinity: {}
 ```
 
-It is not strictly necessary to use all the generated definitions from the template folder, because maybe our deployment does not need all of them. Moreover, we could have all the definitions of the needed Kubernetes components together in one deployment.yaml file.
+It is not strictly necessary to use all the generated definitions from the template folder, because maybe our deployment does not need all of them.
