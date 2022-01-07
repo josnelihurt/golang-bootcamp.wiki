@@ -158,7 +158,7 @@ eval $(minikube docker-env)
 And build the image.
 
 ```bash
-docker build -t local/my-deployment-name -f $PRJ_DIR/Dockerfile $PRJ_DIR
+docker build -t local/golang-k8s-debug -f $PRJ_DIR/Dockerfile $PRJ_DIR
 ```
 
 ### 6. Creating and installing the Helm Chart
@@ -167,19 +167,145 @@ Once we have installed Helm on our PC, let's create our Helm Chart.
 
 ```bash
 mkdir helm && cd helm
-helm create my-chart
+helm create golang-k8s-debug
 ```
 
-The following folder structure has been created
+<https://helm.sh/docs/helm/helm_create/>
+
+The following folder structure is created as default.
 
 ```folder_structure
 my-chart
-│   .helmignore   # Contains patterns to ignore when packaging Helm charts.
-│   Chart.yaml    # Information about your chart    
-│   values.yaml   # The default values for your templates
-|
-└───charts/       # Charts that this chart depends on 
-│   
-└───templates/    # The template files
-    │   tests/    # The test files
+│   .helmignore                # Contains patterns to ignore when packaging Helm charts
+│   Chart.yaml                 # Information about your chart    
+│   values.yaml                # The default values for your templates
+|          
+└───charts/                    # Charts that this chart depends on 
+│             
+└───templates/                 # The template files
+    |   _helpers.tpl           # Helper templates and partials
+    |   hpa.yaml               # Kubernetes Horizontal Pod Autoscaling component definition        
+    |   ingress.yaml           # Kubernetes Ingress component definition       
+    |   NOTES.txt              # Instructions to chart users
+    |   service.yaml           # Kubernetes Service component definition       
+    |   serviceaccount.yaml    # Kubernetes Service Account component definition
+    └───tests/                 # The test files
 ```
+
+Let's explore a pair of these files.
+
+Chart.yaml
+
+```yaml
+apiVersion: v2
+name: golang-k8s-debug
+description: A Helm chart for Kubernetes
+
+# A chart can be either an 'application' or a 'library' chart.
+#
+# Application charts are a collection of templates that can be packaged into versioned archives
+# to be deployed.
+#
+# Library charts provide useful utilities or functions for the chart developer. They're included as
+# a dependency of application charts to inject those utilities and functions into the rendering
+# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+type: application
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 0.1.0
+
+# This is the version number of the application being deployed. This version number should be
+# incremented each time you make changes to the application. Versions are not expected to
+# follow Semantic Versioning. They should reflect the version the application is using.
+# It is recommended to use it with quotes.
+appVersion: "1.16.0"
+```
+
+values.yaml
+
+```yaml
+# Default values for golang-k8s-debug.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: local
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: latest
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 80
+  
+
+ingress:
+  enabled: true
+  annotations: {}
+  kubernetes.io/ingress.class: nginx
+  kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: golang-k8s-debug-srv.local
+      path: /
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+```
+
+It is not strictly necessary to use all the generated definitions from the template folder, because maybe our deployment does not need all of them. Moreover, we could have all the definitions of the needed Kubernetes components together in one deployment.yaml file.
