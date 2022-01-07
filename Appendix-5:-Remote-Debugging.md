@@ -11,7 +11,7 @@ What if we had an easy way to getup all of this environment into an accessible c
 ## Kubernetes and Minikube (and kubectl)
 
 As we know, Kubernetes  
->"is a portable, extensible, open-source platform for managing containerized workloads and services" 
+>"is a portable, extensible, open-source platform for managing containerized workloads and services"
 >
 <https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/>  
 <https://blog.risingstack.com/the-history-of-kubernetes/>
@@ -87,11 +87,15 @@ For the purposes of this guide, we are going to run a very simple (and never for
 
 Create a bin folder where putting the binary
 
-    mkdir bin
+```bash
+mkdir bin
+```
 
 In order to build our application binary we have to run the following command:
 
-    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -gcflags=all='-N -l' -o $PRJ_DIR/bin/main $PRJ_DIR/cmd/main/main.go
+```bash
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -gcflags=all='-N -l' -o $PRJ_DIR/bin/main $PRJ_DIR/cmd/main/main.go
+```
 
 Let's explain some of these params.
 
@@ -111,10 +115,13 @@ Inlining is important for two reasons. The first is it removes the overhead of t
 First, write the Dockerfile.
 
 ```Dockerfile
+# Our base image
 FROM golang:1.17.5-alpine AS debugger_srv
 
 RUN (echo 'nameserver 8.8.8.8' >> /etc/resolv.conf || echo "ok") && (apk add --no-cache bash git tzdata build-base ca-certificates && update-ca-certificates || echo "ok")
 RUN (echo 'nameserver 8.8.8.8' > /etc/resolv.conf || echo "ok") && (apk add --no-cache bash git tzdata build-base ca-certificates && update-ca-certificates || echo "ok")
+
+# Delve binary installation
 RUN go get github.com/go-delve/delve/cmd/dlv
 
 FROM debugger_srv
@@ -122,14 +129,57 @@ WORKDIR /app
 COPY ./bin/main ./main
 RUN chmod 777 ./main
 EXPOSE 80 2345
+
+# Start the Delve server
 CMD ["dlv", "--listen=:2345", "--headless=true", "--api-version=2", "--accept-multiclient", "--log", "exec", "/app/main"]
 ```
 
+It is remarkable that we are not running our application directly. **Our main process in this Docker image is the Delve server.** Later, we are going to connect to the Delve server, not to our application, and it is Delve who is running it.
+
+Delve options:
+
+* --listen=2345: Debugging server listen address.
+* --headless=true: Run debug server only, in headless mode. Server will accept both JSON-RPC\* or DAP\*\* client connections.
+* --api-version=2: Selects JSON-RPC API version when headless.
+* --accept-multiclient: Allows a headless server to accept multiple client connections via JSON-RPC or DAP.
+* --log: Enable debugging server logging.
+
+\* JSON-RPC <https://en.wikipedia.org/wiki/JSON-RPC>  
+\*\* DAP <https://microsoft.github.io/debug-adapter-protocol/>
+
+Let's continue.
 
 Exec the following command to use the internal Minikube Docker Registry to store the built image. So, by installing the Helm Chart into Minikube, the image can be pulled from the internal registry.
 
-    eval $(minikube docker-env)
+```bash
+eval $(minikube docker-env)
+```
 
-Build the image
+And build the image.
 
-    docker build -t local/$deployment_name -f $PRJ_DIR/Dockerfile $PRJ_DIR
+```bash
+docker build -t local/my-deployment-name -f $PRJ_DIR/Dockerfile $PRJ_DIR
+```
+
+### 6. Creating and installing the Helm Chart
+
+Once we have installed Helm on our PC, let's create our Helm Chart.
+
+```bash
+mkdir helm && cd helm
+helm create my-chart
+```
+
+The following folder structure has been created
+
+```folder_structure
+my-chart
+│   .helmignore   # Contains patterns to ignore when packaging Helm charts.
+│   Chart.yaml    # Information about your chart    
+│   values.yaml   # The default values for your templates
+|
+└───charts/       # Charts that this chart depends on 
+│   
+└───templates/    # The template files
+    │   tests/    # The test files
+```
