@@ -330,9 +330,9 @@ ingress:
 
 *A Horizontal Pod Autoscaler (hpd).* Automatically updates a workload resource (such as a Deployment), with the aim of automatically scaling the workload to match demand.
 
-*A Deployment.* Provides declarative updates for Pods and ReplicaSets.
+*A Deployment.* Provides declarative updates for Pods and ReplicaSets. In this we define the Docker image to be deployed in our Pods.
 
-Here is important to define in our Values.yaml
+It is important to define in our Values.yaml
 
 ```yaml
 image:
@@ -345,3 +345,11 @@ image:
 ```yaml
 image:  "{{ .Values.image.repository }}/{{ .Chart.Name }}:{{ .Values.image.tag }}"
 ```
+
+Ok.
+
+At this point we have created our Helm Chart.
+
+Now, it's the truth time. Let's install it in our cluster!
+
+### TO BE CONTINUED...
