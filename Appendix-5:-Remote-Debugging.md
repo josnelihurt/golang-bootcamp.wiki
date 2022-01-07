@@ -163,7 +163,7 @@ docker build -t local/golang-k8s-debug -f $PRJ_DIR/Dockerfile $PRJ_DIR
 
 ### 6. Creating and installing the Helm Chart
 
-Once we have installed Helm on our PC, let's create our Helm Chart.
+Once we have installed Helm in our PC, let's create our Helm Chart.
 
 ```bash
 mkdir helm && cd helm
@@ -184,6 +184,7 @@ my-chart
 │             
 └───templates/                 # The template files
     |   _helpers.tpl           # Helper templates and partials
+    |   deployment.yaml        # Kubernetes Deployment component definition
     |   hpa.yaml               # Kubernetes Horizontal Pod Autoscaling component definition        
     |   ingress.yaml           # Kubernetes Ingress component definition       
     |   NOTES.txt              # Instructions to chart users
@@ -309,3 +310,38 @@ affinity: {}
 ```
 
 It is not strictly necessary to use all the generated definitions from the template folder, because maybe our deployment does not need all of them.
+
+Ok, but... What we are going to create?
+
+*An Ingress.* Manages external access to the services in a cluster, typically HTTP.
+
+Here is important to define in our Values.yaml
+
+```yaml
+ingress:
+  hosts:
+    - host: golang-k8s-debug-srv.local # Corresponds to the entry which points to the Minikube cluster ip in our /etc/host file
+      path: /
+```
+
+*A Service Account.* Provides an identity for processes that run in a Pod.
+
+*A Service.* Expose an application running on a set of Pods as a network service.
+
+*A Horizontal Pod Autoscaler (hpd).* Automatically updates a workload resource (such as a Deployment), with the aim of automatically scaling the workload to match demand.
+
+*A Deployment.* Provides declarative updates for Pods and ReplicaSets.
+
+Here is important to define in our Values.yaml
+
+```yaml
+image:
+  repository: local
+  tag: latest
+```
+
+\* In our case is important that the Docker image name matches the Helm Chart name, as we are templating the image name to be deployed in our pods.
+
+```yaml
+image:  "{{ .Values.image.repository }}/{{ .Chart.Name }}:{{ .Values.image.tag }}"
+```
