@@ -64,6 +64,7 @@ Luckily, we can combine Delve with VSCode quite easily.
 4. Writing and building our application
 5. Generating the Docker image
 6. Creating and installing the Helm Chart
+    1. Verifying the installation
 7. Debugging our application
 
 ### 1. Installing Docker
@@ -74,6 +75,12 @@ Luckily, we can combine Delve with VSCode quite easily.
 
 kubectl (not required): <https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/>  
 Minikube: <https://minikube.sigs.k8s.io/docs/start/>
+
+\*Once Minikube is installed, enable ingress addones.
+
+```bash
+minikube addons enable ingress
+```
 
 ### 3. Installing Helm
 
@@ -343,13 +350,54 @@ image:
 \* In our case is important that the Docker image name matches the Helm Chart name, as we are templating the image name to be deployed in our pods.
 
 ```yaml
-image:  "{{ .Values.image.repository }}/{{ .Chart.Name }}:{{ .Values.image.tag }}"
+container:
+  image:  "{{ .Values.image.repository }}/{{ .Chart.Name }}:{{ .Values.image.tag }}"
 ```
 
 Ok.
 
 At this point we have created our Helm Chart.
 
+Let's create the namespace for our installation, using *kubectl*.
+
+>In Kubernetes, namespaces provides a mechanism for isolating groups of resources within a single cluster.
+
+#### **namespace.yaml**
+
+```yaml
+---
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: local-test
+```
+
+```bash
+kubectl create -f namespace.yaml
+```
+
 Now, it's the truth time. Let's install it in our cluster!
 
-### TO BE CONTINUED...
+```bash
+helm install <our-installation-name> -n <previously-created-namespace> --timeout <time-to-wait-before-marking-the-release-as-successful> <the-chart-to-be-deployed>
+```
+
+In our case
+
+```bash
+helm install golang-k8s-debug -n local-test --timeout 60m golang-k8s-debug
+```
+
+### 6.1 Verifying the installation
+
+Check if the pod is up and running
+
+```bash
+kubectl get po -n local-test
+```
+
+If the pod has a faulty status, we can check out the logs
+
+```bash
+kubectl describe po <pod-name> -n local-test
+```
