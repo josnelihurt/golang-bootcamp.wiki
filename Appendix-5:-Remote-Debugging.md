@@ -362,7 +362,7 @@ Let's create the namespace for our installation, using *kubectl*.
 
 >In Kubernetes, namespaces provides a mechanism for isolating groups of resources within a single cluster.
 
-#### **namespace.yaml**
+**namespace.yaml**
 
 ```yaml
 ---
