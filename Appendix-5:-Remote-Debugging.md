@@ -28,8 +28,6 @@ Fortunately, in July 2016 the k8s team released Minikube, a tool that makes it e
 
 kubectl is the CLI to communicate and interact with any Kubernetes cluster, including our local Minikube instance.
 
-<https://kubernetes.io/docs/tasks/tools/>
-
 ## Docker and Helm
 
 Docker is the most popular engine for containerizing applications. Even though it provides a platform for deploying and managing running applications, we are going to use the Docker client, which is the primary way to interact with the Docker daemon (dockerd), for our application image creation.
