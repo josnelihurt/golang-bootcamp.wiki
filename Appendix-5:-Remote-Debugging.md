@@ -22,9 +22,13 @@ But is not an option (my personal opinion) to take the trouble to manually creat
 
 Fortunately, in July 2016 the k8s team released Minikube, a tool that makes it easy to run Kubernetes locally.
 
-\* kubectl is the CLI to communicate and interact with our local Minikube cluster.
-
 <https://minikube.sigs.k8s.io/docs/>
+
+### kubectl 
+
+kubectl is the CLI to communicate and interact with any Kubernetes cluster, including our local Minikube instance.
+
+<https://kubernetes.io/docs/tasks/tools/>
 
 ## Docker and Helm
 
