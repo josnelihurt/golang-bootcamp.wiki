@@ -401,3 +401,36 @@ If the pod has a faulty status, we can check out the logs
 ```bash
 kubectl describe po <pod-name> -n local-test
 ```
+
+### 7. Debugging our application
+
+Run the following command to forward a local port to the Delve port on the Pod.
+
+```bash
+kubectl -n local-test port-forward <pod-name> 2345:2345
+```
+
+Add the following configuration to the launch.json, inside .vscode folder at the root of your VSCode workspace.
+
+```json
+{
+    "name":    "golang-k8s-debug",
+    "type":    "go",
+    "request": "attach",
+    "mode":    "remote",
+    "port":    2345,
+    "host":    "localhost",
+    "cwd":     "${workspaceFolder}/path/to/main.go",
+    "trace":   "verbose"
+}
+```
+
+Start a new Run and Debug console (Ctrl + Shift + D)
+
+Set some breakpoints alongside the flow you want to debug.
+
+Make a request to the microservice endpoint you are debugging. You'll see the program stopped at the breakpoint.
+
+And that's it.
+
+---
