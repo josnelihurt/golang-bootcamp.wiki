@@ -1,6 +1,6 @@
 # Remote Debugging
 
-Remote debugging using VSCode.
+Remote debugging with VSCode.
 
 ## Problem it pretends to solve
 
