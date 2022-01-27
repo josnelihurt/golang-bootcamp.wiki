@@ -331,7 +331,7 @@ ingress:
   hosts:
     - host: golang-k8s-debug-srv.local # Corresponds to the entry which points to the Minikube cluster ip in our /etc/host file
       paths:
-        path: /
+        - path: /
 ```
 
 *A Service Account.* Provides an identity for processes that run in a Pod.
