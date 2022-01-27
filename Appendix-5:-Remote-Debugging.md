@@ -329,7 +329,7 @@ Here is important to define in our Values.yaml
 ```yaml
 ingress:
   hosts:
-    - host: golang-k8s-debug-srv.local # Corresponds to the entry which points to the Minikube cluster ip in our /etc/host file
+    - host: golang-k8s-debug-srv.local # Corresponds to the entry which points to the Minikube cluster ip in our /etc/hosts file
       paths:
         - path: /
 ```
